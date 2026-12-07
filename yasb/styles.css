@@ -7,6 +7,7 @@
      mauve    #cba6f7   lavender #b4befe  blue    #89b4fa
      sky      #89dceb   teal     #94e2d5  green   #a6e3a1
      yellow   #f9e2af   peach    #fab387  red     #f38ba8
+     maroon   #eba0ac
    ============================================================ */
 
 * {
@@ -118,36 +119,199 @@
     color: #cba6f7;
 }
 
-/* --- Weather -------------------------------------------------------------- */
-.weather-widget .label {
-    color: #fab387;
+/* --- Media ---------------------------------------------------------------- */
+.media-widget .label {
+    color: #a6e3a1;                             /* green */
 }
 
-.weather-widget .icon.sunnyDay       { color: #f9e2af; }
-.weather-widget .icon.clearNight     { color: #b4befe; }
-.weather-widget .icon.cloudyDay,
-.weather-widget .icon.cloudyNight    { color: #a6adc8; }
-.weather-widget .icon.rainyDay,
-.weather-widget .icon.rainyNight     { color: #89b4fa; }
-.weather-widget .icon.thunderstormDay,
-.weather-widget .icon.thunderstormNight { color: #f9e2af; }
-.weather-widget .icon.foggyDay,
-.weather-widget .icon.foggyNight     { color: #6c7086; }
+.media-menu {
+    background-color: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 10px;
+    padding: 8px;
+}
 
-.weather-card {
+.media-menu .title  { color: #cdd6f4; font-size: 13px; }
+.media-menu .artist { color: #a6adc8; }
+.media-menu .source { color: #6c7086; font-size: 11px; }
+.media-menu .source.spotify { color: #a6e3a1; }
+
+.media-menu .btn {
+    color: #cdd6f4;
+    background-color: transparent;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.media-menu .btn:hover   { background-color: #313244; }
+.media-menu .btn.play    { color: #cba6f7; }
+.media-menu .btn.disabled { color: #45475a; }
+
+.media-menu .playback-time { color: #a6adc8; font-size: 11px; }
+
+.media-menu .progress-slider::groove,
+.media-menu .app-volume-container .volume-slider::groove {
+    background-color: #313244;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.media-menu .progress-slider::sub-page,
+.media-menu .app-volume-container .volume-slider::sub-page {
+    background-color: #cba6f7;
+    border-radius: 2px;
+}
+
+/* --- Notifications -------------------------------------------------------- */
+.notification-widget .label,
+.notification-widget .icon {
+    color: #a6adc8;
+}
+
+.notification-widget .label.new-notification,
+.notification-widget .icon.new-notification {
+    color: #f9e2af;                             /* yellow */
+}
+
+.notification-menu {
     background-color: #1e1e2e;
     border: 1px solid #313244;
     border-radius: 10px;
 }
 
-.weather-card-day {
+.notification-menu .header .title { color: #cba6f7; font-size: 13px; }
+.notification-menu .header .clear-all,
+.notification-menu .header .dnd {
+    color: #a6adc8;
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 2px 6px;
+}
+.notification-menu .header .clear-all:hover,
+.notification-menu .header .dnd:hover { background-color: #313244; }
+.notification-menu .header .dnd.active { color: #f38ba8; }
+
+.notification-menu .contents .item {
+    background-color: #181825;
+    border-radius: 8px;
+    margin: 2px 0;
+}
+.notification-menu .contents .item:hover { background-color: #313244; }
+.notification-menu .contents .item .title { color: #cdd6f4; }
+.notification-menu .contents .item .body,
+.notification-menu .contents .item .time,
+.notification-menu .contents .item .attribution { color: #a6adc8; }
+.notification-menu .contents .empty .text { color: #6c7086; }
+
+/* --- Hardware group (collapses with the arrow) ----------------------------- */
+.hardware-group .container {
+    background-color: #181825;                  /* mantle */
+    border-radius: 8px;
+    margin: 4px 2px;
+}
+
+.hardware-group .grouper-button {
+    color: #6c7086;
+    background-color: transparent;
+    border: none;
+    padding: 0 6px;
+}
+
+.hardware-group .grouper-button:hover {
+    color: #cba6f7;
+}
+
+.libre-monitor-widget .label,
+.libre-monitor-widget .icon { color: #f38ba8; } /* CPU: red */
+.libre-monitor-widget .label.alt { color: #eba0ac; }
+
+.gpu-widget .label,
+.gpu-widget .icon { color: #a6e3a1; }           /* GPU: green */
+.gpu-widget .label.alt { color: #94e2d5; }
+
+.disk-widget .label,
+.disk-widget .icon { color: #89b4fa; }          /* disk: blue */
+.disk-widget .label.status-high { color: #fab387; }
+.disk-widget .label.status-critical { color: #f38ba8; }
+
+.traffic-widget .label,
+.traffic-widget .icon { color: #89dceb; }       /* network: sky */
+.traffic-widget .label.offline { color: #6c7086; }
+
+.traffic-menu {
+    background-color: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 10px;
+}
+
+.traffic-menu .header .title,
+.traffic-menu .section-title { color: #cba6f7; }
+.traffic-menu .download-speed-value { color: #89dceb; }
+.traffic-menu .upload-speed-value   { color: #a6e3a1; }
+.traffic-menu .data-text { color: #a6adc8; }
+.traffic-menu .data-value { color: #cdd6f4; }
+.traffic-menu .reset-button {
+    color: #a6adc8;
+    background-color: #313244;
+    border: none;
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+.traffic-menu .reset-button:hover { color: #11111b; background-color: #cba6f7; }
+.traffic-menu .internet-info.connected    { color: #a6e3a1; }
+.traffic-menu .internet-info.disconnected { color: #f38ba8; }
+
+/* --- Weather (Open-Meteo) ------------------------------------------------- */
+.open-meteo-widget .label {
+    color: #fab387;                             /* peach */
+}
+
+.open-meteo-widget .icon.sunnyDay       { color: #f9e2af; }
+.open-meteo-widget .icon.clearNight     { color: #b4befe; }
+.open-meteo-widget .icon.cloudyDay,
+.open-meteo-widget .icon.cloudyNight    { color: #a6adc8; }
+.open-meteo-widget .icon.drizzleDay,
+.open-meteo-widget .icon.drizzleNight,
+.open-meteo-widget .icon.rainyDay,
+.open-meteo-widget .icon.rainyNight     { color: #89b4fa; }
+.open-meteo-widget .icon.thunderstormDay,
+.open-meteo-widget .icon.thunderstormNight { color: #f9e2af; }
+.open-meteo-widget .icon.foggyDay,
+.open-meteo-widget .icon.foggyNight     { color: #6c7086; }
+
+.open-meteo-card {
+    background-color: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 10px;
+}
+
+.open-meteo-card-today .label.location { color: #cba6f7; }
+.open-meteo-card-today .label { color: #cdd6f4; }
+
+.open-meteo-card-day {
     background-color: #181825;
     border-radius: 8px;
 }
 
-.weather-card-day.active {
+.open-meteo-card-day.active,
+.open-meteo-card-day:hover {
     background-color: #313244;
 }
+
+.open-meteo-card-day .day-temp-max { color: #fab387; }
+.open-meteo-card-day .day-temp-min { color: #89b4fa; }
+
+.open-meteo-card .search-input {
+    background-color: #181825;
+    border: 1px solid #313244;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+.open-meteo-card .search-input:focus { border: 1px solid #cba6f7; }
+.open-meteo-card .search-results::item:hover { background-color: #313244; }
 
 /* --- Tray ----------------------------------------------------------------- */
 .systray .button {
@@ -199,3 +363,32 @@
 .audio-menu .audio-container .device.selected {
     background-color: #313244;
 }
+
+/* --- Power menu ----------------------------------------------------------- */
+.power-menu-widget .label {
+    color: #f38ba8;                             /* red */
+    padding: 0 4px;
+}
+
+.power-menu-compact {
+    background-color: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 10px;
+}
+
+.power-menu-compact .profile-username     { color: #cdd6f4; font-size: 13px; }
+.power-menu-compact .profile-account-type,
+.power-menu-compact .profile-email        { color: #a6adc8; }
+
+.power-menu-compact .button {
+    background-color: transparent;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+.power-menu-compact .button.hover          { background-color: #313244; }
+.power-menu-compact .button.shutdown.hover { background-color: #f38ba8; }
+.power-menu-compact .button .icon          { color: #cba6f7; }
+.power-menu-compact .button .label         { color: #cdd6f4; }
+.power-menu-compact .icon.hover,
+.power-menu-compact .label.hover           { color: #11111b; }

@@ -1,11 +1,16 @@
 # ============================================================
 #  YASB - Catppuccin Mocha
 #  Two bars:
-#    full-bar    -> landscape monitor (desktops, open apps, clock, weather, tray, volume)
-#    compact-bar -> portrait monitor  (desktops, clock)
-#  '__FULL_BAR__' and '__COMPACT_BAR__' are replaced by install.ps1
-#  with 'primary' or '*' depending on how the monitors are set up.
-#  Secrets (weather API key, location) live in the .env file next to this one.
+#    full-bar    -> landscape monitor
+#                   left:   desktops, media
+#                   center: clock, notifications
+#                   right:  hardware group (collapses with the arrow), open apps,
+#                           volume, weather, tray, power menu
+#    compact-bar -> portrait monitor (desktops, clock, power menu)
+#  Placeholders replaced by install.ps1:
+#    '__FULL_BAR__' / '__COMPACT_BAR__'  'primary' or '*', depending on the monitors
+#    '__CPU_TEMP_SENSOR__'               CPU temperature sensor read from LibreHardwareMonitor
+#  Icons are Nerd Font glyphs written as escapes (""), so the file stays plain ASCII.
 # ============================================================
 
 watch_stylesheet: true
@@ -35,9 +40,9 @@ bars:
       bottom: 0
       right: 8
     widgets:
-      left:   ["desktops", "taskbar"]
-      center: ["clock"]
-      right:  ["weather", "systray", "volume"]
+      left:   ["desktops", "media"]
+      center: ["clock", "notifications"]
+      right:  ["hardware", "taskbar", "volume", "weather", "systray", "power_menu"]
 
   compact-bar:
     enabled: true
@@ -62,8 +67,8 @@ bars:
       right: 8
     widgets:
       left:   ["desktops"]
-      center: []
-      right:  ["clock"]
+      center: ["clock"]
+      right:  ["power_menu"]
 
 widgets:
   # Windows virtual desktops (Win + Ctrl + Left/Right to switch)
@@ -77,7 +82,39 @@ widgets:
         on_middle: "do_nothing"
         on_right: "toggle_context_menu"
 
-  # Open apps (replaces the Windows taskbar)
+  # What is playing (Spotify, browser, ...). Hidden when nothing plays.
+  media:
+    type: "yasb.media.MediaWidget"
+    options:
+      label: "<span></span> {title}"
+      label_alt: "<span></span> {artist} - {title}"
+      hide_empty: true
+      show_thumbnail: false
+      controls_hide: true
+      max_field_size:
+        label: 24
+        label_alt: 40
+      media_menu:
+        blur: false
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#313244"
+        alignment: "left"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+        thumbnail_corner_radius: 8
+        thumbnail_size: 100
+        max_title_size: 60
+        max_artist_size: 30
+        show_source: true
+        show_volume_slider: true
+      callbacks:
+        on_left: "toggle_media_menu"
+        on_middle: "toggle_play_pause"
+        on_right: "toggle_label"
+
+  # Open apps (the dock at the bottom shows them too)
   taskbar:
     type: "yasb.taskbar.TaskbarWidget"
     options:
@@ -103,8 +140,8 @@ widgets:
   clock:
     type: "yasb.clock.ClockWidget"
     options:
-      label: "{%H:%M}"
-      label_alt: "{%d/%m/%Y %H:%M:%S}"
+      label: "{%a %b %d  %H:%M}"
+      label_alt: "{%d/%m/%Y  %H:%M:%S}"
       update_interval: 1000
       calendar:
         blur: false
@@ -125,24 +162,134 @@ widgets:
         on_middle: "do_nothing"
         on_right: "toggle_label"
 
+  # Windows notifications (needs "Let apps access your notifications" on)
+  notifications:
+    type: "yasb.notifications.NotificationsWidget"
+    options:
+      label: "<span></span> {count}"
+      label_alt: "<span></span> {count}"
+      hide_empty: false
+      tooltip: true
+      menu:
+        blur: false
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#313244"
+        alignment: "center"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+        app_icon_size: 16
+      callbacks:
+        on_left: "toggle_menu"
+        on_middle: "clear_notifications"
+        on_right: "toggle_notification"
+
+  # Hardware info: click the arrow to show or hide it
+  hardware:
+    type: "yasb.grouper.GrouperWidget"
+    options:
+      class_name: "hardware-group"
+      widgets: ["cpu_temp", "gpu", "disk", "traffic"]
+      collapse_options:
+        enabled: true
+        exclude_widgets: []
+        collapsed_label: ""
+        expanded_label: ""
+        label_position: "left"
+
+  # CPU temperature, read from LibreHardwareMonitor's web server (localhost:8085)
+  cpu_temp:
+    type: "yasb.libre_monitor.LibreHardwareMonitorWidget"
+    options:
+      label: "<span></span> {info[value]}{info[unit]}"
+      label_alt: "<span></span> min {info[min]} max {info[max]}"
+      sensor_id: "__CPU_TEMP_SENSOR__"
+      update_interval: 2000
+      precision: 0
+      server_host: "localhost"
+      server_port: 8085
+      sensor_id_error_label: "N/A"
+      connection_error_label: "LHM off"
+      callbacks:
+        on_left: "toggle_label"
+
+  # NVIDIA GPU temperature and load
+  gpu:
+    type: "yasb.gpu.GpuWidget"
+    options:
+      label: "<span>\U000F08AE</span> {info[temp]}°C"
+      label_alt: "<span>\U000F08AE</span> {info[utilization]}%  {info[mem_used]} / {info[mem_total]}"
+      gpu_index: 0
+      units: "metric"
+      update_interval: 2000
+      hide_decimal: true
+      callbacks:
+        on_left: "toggle_label"
+
+  # Disk C: used / total
+  disk:
+    type: "yasb.disk.DiskWidget"
+    options:
+      label: "<span></span> {space[used][gb]} / {space[total][gb]}"
+      label_alt: "<span></span> {space[used][percent]}"
+      volume_label: "C"
+      decimal_display: 0
+      update_interval: 60
+      callbacks:
+        on_left: "toggle_label"
+
+  # Internet speed
+  traffic:
+    type: "yasb.traffic.TrafficWidget"
+    options:
+      label: "<span></span> {download_speed} <span></span> {upload_speed}"
+      label_alt: "<span></span> {today_downloaded} <span></span> {today_uploaded}"
+      update_interval: 1000
+      speed_unit: "bytes"
+      hide_decimal: true
+      menu:
+        blur: false
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#313244"
+        alignment: "right"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+        show_interface_name: true
+        show_internet_info: true
+      callbacks:
+        on_left: "toggle_menu"
+        on_right: "toggle_label"
+
+  # Weather from Open-Meteo (no API key). Click it and search your city once.
   weather:
-    type: "yasb.weather.WeatherWidget"
+    type: "yasb.open_meteo.OpenMeteoWidget"
     options:
       label: "<span>{icon}</span> {temp}"
-      label_alt: "{location}: min {min_temp}, max {max_temp}"
-      api_key: "env"               # YASB_WEATHER_API_KEY in .env
-      location: "env"              # YASB_WEATHER_LOCATION in .env
+      label_alt: "{location}: {min_temp} / {max_temp}"
       units: "metric"
       hide_decimal: true
-      update_interval: 600
-      show_alerts: false
+      update_interval: 900
       tooltip: true
+      weather_card:
+        blur: false
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#313244"
+        alignment: "right"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+        time_format: "24h"
       callbacks:
         on_left: "toggle_card"
         on_middle: "do_nothing"
         on_right: "toggle_label"
 
-  # Tray icons (Discord, Steam, etc.)
+  # Tray icons (Discord, Steam, ...). The arrow shows the hidden ones.
+  # Alt + click an icon to pin it so it is always visible.
   systray:
     type: "yasb.systray.SystrayWidget"
     options:
@@ -152,7 +299,7 @@ widgets:
       label_position: "left"
       icon_size: 16
       pin_click_modifier: "alt"
-      show_unpinned: false
+      show_unpinned: true
       show_unpinned_button: true
       show_battery: false
       show_volume: false           # the volume widget handles this
@@ -170,9 +317,34 @@ widgets:
         muted: ""
         "10": ""
         "30": ""
-        "60": ""
+        "60": ""
         "100": ""
       callbacks:
         on_left: "toggle_volume_menu"
         on_middle: "do_nothing"
         on_right: "toggle_mute"
+
+  power_menu:
+    type: "yasb.power_menu.PowerMenuWidget"
+    options:
+      label: ""
+      menu_style: "popup"
+      show_user: true
+      popup:
+        blur: false
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#313244"
+        alignment: "right"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+      buttons:
+        lock: ["", "Lock"]
+        signout: ["", "Sign out"]
+        sleep: ["", "Sleep"]
+        restart: ["", "Restart"]
+        shutdown: ["", "Shut down"]
+        cancel: ["", "Cancel"]
+      callbacks:
+        on_left: "toggle_power_menu"
