@@ -1,4 +1,4 @@
-﻿﻿# ============================================================
+﻿# ============================================================
 #  Catppuccin Mocha rice - installer
 #  Based on "Simple Windows 11 Catppuccin Mocha Rice" (r/desktops)
 #
