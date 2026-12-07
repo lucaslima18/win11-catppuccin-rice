@@ -13,24 +13,25 @@
 <br>
 
 <p>
-<a href="#manual-steps"><img src="assets/badges/status.png" alt="status: building in public" height="20"></a>
-<a href="https://catppuccin.com/palette/"><img src="assets/badges/theme.png" alt="theme: catppuccin mocha" height="20"></a>
-<a href="#requirements"><img src="assets/badges/platform.png" alt="platform: windows 11" height="20"></a>
-<a href="#uninstall"><img src="assets/badges/uninstall.png" alt="uninstall: fully reversible" height="20"></a>
-<a href="https://github.com/lucaslima18/win11-catppuccin-rice/pulls"><img src="assets/badges/prs.png" alt="PRs: welcome" height="20"></a>
+<a href="#manual-steps"><img src="assets/badges/status.svg" alt="status: building in public" height="20"></a>
+<a href="https://catppuccin.com/palette/"><img src="assets/badges/theme.svg" alt="theme: catppuccin mocha" height="20"></a>
+<a href="#requirements"><img src="assets/badges/platform.svg" alt="platform: windows 11" height="20"></a>
+<a href="#uninstall"><img src="assets/badges/uninstall.svg" alt="uninstall: fully reversible" height="20"></a>
+<a href="https://github.com/lucaslima18/win11-catppuccin-rice/pulls"><img src="assets/badges/prs.svg" alt="PRs: welcome" height="20"></a>
 </p>
 
 <p>
-<img src="assets/badges/windows11.png" alt="Windows 11" height="28">
-<img src="assets/badges/powershell.png" alt="PowerShell 5.1 | 7" height="28">
-<img src="assets/badges/chocolatey.png" alt="Chocolatey" height="28">
-<img src="assets/badges/yasb.png" alt="YASB" height="28">
-<img src="assets/badges/flowlauncher.png" alt="Flow Launcher" height="28">
-<img src="assets/badges/windhawk.png" alt="Windhawk" height="28">
-<img src="assets/badges/nerdfonts.png" alt="Nerd Fonts" height="28">
-<img src="assets/badges/c.png" alt="C" height="28">
-<img src="assets/badges/csharp.png" alt="C#" height="28">
-<img src="assets/badges/llvm.png" alt="LLVM" height="28">
+<img src="assets/badges/windows11.svg" alt="Windows 11" height="28">
+<img src="assets/badges/powershell.svg" alt="PowerShell 5.1 | 7" height="28">
+<img src="assets/badges/chocolatey.svg" alt="Chocolatey" height="28">
+<img src="assets/badges/yasb.svg" alt="YASB" height="28">
+<img src="assets/badges/flowlauncher.svg" alt="Flow Launcher" height="28">
+<img src="assets/badges/windhawk.svg" alt="Windhawk" height="28">
+<img src="assets/badges/autohotkey.svg" alt="AutoHotkey" height="28">
+<img src="assets/badges/nerdfonts.svg" alt="Nerd Fonts" height="28">
+<img src="assets/badges/c.svg" alt="C" height="28">
+<img src="assets/badges/csharp.svg" alt="C#" height="28">
+<img src="assets/badges/llvm.svg" alt="LLVM" height="28">
 </p>
 
 </div>
@@ -357,6 +358,6 @@ Use `meu-rice.exe`, or open PowerShell with right click → **Run as administrat
 
 **Lucas Amorim (Kakaroto)**
 
-<a href="https://github.com/lucaslima18"><img src="assets/badges/github.png" alt="GitHub: lucaslima18" height="20"></a>
-<a href="https://www.linkedin.com/in/lucas-amorim-b09691173/"><img src="assets/badges/linkedin.png" alt="LinkedIn: Lucas Amorim" height="20"></a>
-<a href="mailto:lucas.ala1999@gmail.com"><img src="assets/badges/email.png" alt="Email: lucas.ala1999@gmail.com" height="20"></a>
+<a href="https://github.com/lucaslima18"><img src="assets/badges/github.svg" alt="GitHub: lucaslima18" height="20"></a>
+<a href="https://www.linkedin.com/in/lucas-amorim-b09691173/"><img src="assets/badges/linkedin.svg" alt="LinkedIn: Lucas Amorim" height="20"></a>
+<a href="mailto:lucas.ala1999@gmail.com"><img src="assets/badges/email.svg" alt="Email: lucas.ala1999@gmail.com" height="20"></a>
