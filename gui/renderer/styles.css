@@ -168,6 +168,49 @@ main {
 .console-title.fail::before    { content: "● "; color: var(--red); }
 .spacer { flex: 1; }
 
+.toggle {
+  background: none;
+  border: none;
+  color: var(--subtext0);
+  cursor: pointer;
+  padding: 0;
+  margin-right: 6px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.toggle:hover { background: var(--surface0); color: var(--text); }
+.toggle svg { width: 16px; height: 16px; transition: transform .15s; }
+.toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+
+/* Collapsed: only the header, the progress bar and a pending question stay */
+.console-wrap.collapsed { align-self: start; }
+.console-wrap.collapsed .console { display: none; }
+
+/* --- Progress ------------------------------------------------------------- */
+.progress {
+  padding: 8px 14px 10px;
+  background: var(--mantle);
+  border-bottom: 1px solid var(--surface0);
+}
+.progress-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 12px; }
+.progress-step { color: var(--subtext1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.progress-pct { color: var(--overlay1); font-variant-numeric: tabular-nums; }
+.progress-track { height: 6px; background: var(--surface0); border-radius: 999px; overflow: hidden; }
+.progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--mauve), var(--blue), var(--teal));
+  transition: width .35s ease;
+}
+.progress.running .progress-fill { animation: pulse 1.6s ease-in-out infinite; }
+.progress.ok .progress-fill   { background: var(--green); }
+.progress.fail .progress-fill { background: var(--red); }
+@keyframes pulse { 50% { filter: brightness(1.25); } }
+
 .console {
   flex: 1;
   min-height: 120px;

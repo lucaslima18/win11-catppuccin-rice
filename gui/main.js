@@ -6,7 +6,7 @@
 //  The .exe asks for administrator rights (see package.json > build),
 //  so the scripts run elevated, like with win11-catppuccin-tui.exe.
 // ============================================================
-const { app, BrowserWindow, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, clipboard } = require('electron');
 const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
@@ -81,6 +81,14 @@ ipcMain.handle('run', (_event, { script, args = [] }) => {
     windowsHide: true,
   });
 
+  // Number of steps ("Step '...'" lines) for the progress bar; some are skipped at
+  // run time, so the window treats it as an upper bound
+  let steps = 0;
+  try {
+    steps = fs.readFileSync(path.join(ROOT, script), 'utf8').split('\n')
+      .filter((line) => /^\s*Step\s/.test(line)).length;
+  } catch { /* no progress estimate */ }
+
   child.stdout.setEncoding('utf8');
   child.stderr.setEncoding('utf8');
   child.stdout.on('data', (text) => send('output', { text }));
@@ -92,7 +100,12 @@ ipcMain.handle('run', (_event, { script, args = [] }) => {
     child = null;
     send('done', { code, state: readState() });
   });
-  return { ok: true };
+  return { ok: true, steps };
+});
+
+ipcMain.handle('copy', (_event, text) => {
+  clipboard.writeText(String(text));
+  return true;
 });
 
 // Answers a Read-Host prompt

@@ -90,8 +90,10 @@ function write(text, error = false) {
   for (const line of lines) {
     if (echo !== null && line.trim() === echo.trim()) { echo = null; continue; }
     const prompt = line.match(/^::prompt::(.*)$/);
-    if (prompt) showPrompt(prompt[1]);
-    else writeLine(line, error);
+    if (prompt) { showPrompt(prompt[1]); continue; }
+    const step = line.replace(ANSI, '').match(/^\s*==>\s*(.+)$/);
+    if (step) progressStep(step[1].trim());
+    writeLine(line, error);
   }
   if (atBottom) consoleEl.scrollTop = consoleEl.scrollHeight;
 }
@@ -117,6 +119,43 @@ async function answer(text) {
   await window.rice.answer(text);
 }
 
+// --- Progress bar ------------------------------------------------------------
+// Each "==> step" line moves the bar. The total comes from the number of Step
+// calls in the script; some steps are skipped, so the bar stops short of 100%
+// until the script really ends.
+let totalSteps = 0;
+let stepsSeen = 0;
+
+function setProgress(pct, label, state = 'running') {
+  $('progress-fill').style.width = `${pct}%`;
+  $('progress-pct').textContent = `${Math.round(pct)}%`;
+  if (label !== undefined) $('progress-step').textContent = label;
+  $('progress').className = `progress ${state}`;
+}
+
+function progressStep(name) {
+  stepsSeen++;
+  const pct = totalSteps ? Math.min(97, ((stepsSeen - 0.5) / totalSteps) * 100) : 50;
+  setProgress(pct, totalSteps ? `Step ${Math.min(stepsSeen, totalSteps)} of ${totalSteps}: ${name}` : name);
+}
+
+// --- Collapsible live log ----------------------------------------------------
+function setCollapsed(collapsed) {
+  $('console').parentElement.classList.toggle('collapsed', collapsed);
+  $('btn-toggle').setAttribute('aria-expanded', String(!collapsed));
+  localStorage.setItem('logCollapsed', collapsed ? '1' : '0');
+  if (!collapsed) consoleEl.scrollTop = consoleEl.scrollHeight;
+}
+$('btn-toggle').onclick = () => setCollapsed($('btn-toggle').getAttribute('aria-expanded') === 'true');
+setCollapsed(localStorage.getItem('logCollapsed') === '1');
+
+$('btn-copy').onclick = async () => {
+  await window.rice.copy(consoleEl.innerText);
+  const b = $('btn-copy');
+  b.textContent = 'Copied!';
+  setTimeout(() => { b.textContent = 'Copy'; }, 1400);
+};
+
 // --- Running the scripts -----------------------------------------------------
 let running = false;
 
@@ -133,12 +172,18 @@ function setRunning(isRunning, title) {
 async function run(script, args, title) {
   consoleEl.textContent = '';
   pending = '';
+  stepsSeen = 0;
+  totalSteps = 0;
+  setProgress(0, 'Starting…');
   setRunning(true, title);
   const res = await window.rice.run(script, args);
   if (!res.ok) {
     writeLine(res.error, true);
     setRunning(false, 'Output');
+    setProgress(0, res.error, 'fail');
+    return;
   }
+  totalSteps = res.steps || 0;
 }
 
 window.rice.onOutput(({ text, error }) => write(text, error));
@@ -147,6 +192,8 @@ window.rice.onDone(({ code, state }) => {
   hidePrompt();
   setRunning(false, code === 0 ? 'Finished' : `Finished with errors (exit code ${code})`);
   $('console-title').classList.add(code === 0 ? 'ok' : 'fail');
+  setProgress(100, code === 0 ? 'Done' : `Stopped with errors (exit code ${code}). Open the log for details.`,
+    code === 0 ? 'ok' : 'fail');
   showState(state);
 });
 
@@ -182,7 +229,11 @@ $('btn-stop').onclick = async () => {
   }
 };
 
-$('btn-clear').onclick = () => { if (!running) consoleEl.textContent = ''; };
+$('btn-clear').onclick = () => {
+  if (running) return;
+  consoleEl.textContent = '';
+  setProgress(0, 'Waiting', '');
+};
 
 document.querySelectorAll('[data-answer]').forEach((b) => {
   b.onclick = () => answer(b.dataset.answer);

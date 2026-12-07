@@ -51,11 +51,24 @@
 
     <section class="console-wrap">
       <div class="console-head">
+        <button class="toggle" id="btn-toggle" aria-expanded="true" title="Show or hide the live log">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
         <span class="console-title" id="console-title">Output</span>
         <span class="spacer"></span>
         <button class="link" id="btn-stop" hidden>Stop</button>
+        <button class="link" id="btn-copy">Copy</button>
         <button class="link" id="btn-clear">Clear</button>
       </div>
+
+      <div class="progress" id="progress">
+        <div class="progress-row">
+          <span class="progress-step" id="progress-step">Waiting</span>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
       <div class="console" id="console"><span class="dim">Choose Install or Uninstall. The script output shows up here.</span></div>
 
       <div class="prompt" id="prompt" hidden>
