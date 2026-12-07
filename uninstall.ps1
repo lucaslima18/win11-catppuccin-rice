@@ -261,7 +261,9 @@ else {
             Warn "Skipping powershell-core: this script is running on PowerShell 7. Run it from Windows PowerShell to remove it."
             continue
         }
-        $extra = if ($ChocoUninstallArgs.ContainsKey($p)) { $ChocoUninstallArgs[$p] } else { @() }
+        # @() keeps it an array: a one-item array returned by 'if' is unwrapped to a string,
+        # and splatting a string passes it one character at a time
+        $extra = @(if ($ChocoUninstallArgs.ContainsKey($p)) { $ChocoUninstallArgs[$p] })
         choco uninstall $p -y --no-progress @extra 2>&1 | ForEach-Object {
             Write-Host "      $_" -ForegroundColor DarkGray
             Write-Log DEBUG "choco: $_"
