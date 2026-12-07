@@ -6,22 +6,26 @@
 
 **A one-click Catppuccin Mocha rice for Windows 11, and a one-click way back.**
 
-[![Status](https://img.shields.io/badge/status-building%20in%20public-fab387?labelColor=1e1e2e)](#manual-steps)
-[![Theme](https://img.shields.io/badge/theme-catppuccin%20mocha-cba6f7?labelColor=1e1e2e)](https://catppuccin.com/palette/)
-[![Platform](https://img.shields.io/badge/platform-windows%2011-89b4fa?labelColor=1e1e2e)](#requirements)
-[![Uninstall](https://img.shields.io/badge/uninstall-fully%20reversible-94e2d5?labelColor=1e1e2e)](#uninstall)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-a6e3a1?labelColor=1e1e2e)](https://github.com/lucaslima18/win11-catppuccin-rice/pulls)
+<p>
+<a href="#manual-steps"><img src="assets/badges/status.png" alt="status: building in public" height="20"></a>
+<a href="https://catppuccin.com/palette/"><img src="assets/badges/theme.png" alt="theme: catppuccin mocha" height="20"></a>
+<a href="#requirements"><img src="assets/badges/platform.png" alt="platform: windows 11" height="20"></a>
+<a href="#uninstall"><img src="assets/badges/uninstall.png" alt="uninstall: fully reversible" height="20"></a>
+<a href="https://github.com/lucaslima18/win11-catppuccin-rice/pulls"><img src="assets/badges/prs.png" alt="PRs: welcome" height="20"></a>
+</p>
 
-![Windows 11](https://img.shields.io/badge/Windows%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
-![Chocolatey](https://img.shields.io/badge/Chocolatey-80B5E3?style=for-the-badge&logo=chocolatey&logoColor=white)
-![YASB](https://img.shields.io/badge/YASB-status%20bar-313244?style=for-the-badge)
-![Flow Launcher](https://img.shields.io/badge/Flow%20Launcher-launcher-1E1E2E?style=for-the-badge)
-![Windhawk](https://img.shields.io/badge/Windhawk-mods-45475A?style=for-the-badge)
-![Nerd Fonts](https://img.shields.io/badge/Nerd%20Fonts-JetBrainsMono-11111B?style=for-the-badge&logo=nerdfonts&logoColor=white)
-![C](https://img.shields.io/badge/C-launcher-A8B9CC?style=for-the-badge&logo=c&logoColor=black)
-![C#](https://img.shields.io/badge/C%23-launcher-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![LLVM](https://img.shields.io/badge/LLVM-cross--compile-262D3A?style=for-the-badge&logo=llvm&logoColor=white)
+<p>
+<img src="assets/badges/windows11.png" alt="Windows 11" height="28">
+<img src="assets/badges/powershell.png" alt="PowerShell 5.1 | 7" height="28">
+<img src="assets/badges/chocolatey.png" alt="Chocolatey" height="28">
+<img src="assets/badges/yasb.png" alt="YASB" height="28">
+<img src="assets/badges/flowlauncher.png" alt="Flow Launcher" height="28">
+<img src="assets/badges/windhawk.png" alt="Windhawk" height="28">
+<img src="assets/badges/nerdfonts.png" alt="Nerd Fonts" height="28">
+<img src="assets/badges/c.png" alt="C" height="28">
+<img src="assets/badges/csharp.png" alt="C#" height="28">
+<img src="assets/badges/llvm.png" alt="LLVM" height="28">
+</p>
 
 </div>
 
@@ -332,6 +336,6 @@ Use `meu-rice.exe`, or open PowerShell with right click → **Run as administrat
 
 **Lucas Amorim (Kakaroto)**
 
-[![GitHub](https://img.shields.io/badge/GitHub-lucaslima18-cba6f7?style=flat-square&logo=github&logoColor=1e1e2e)](https://github.com/lucaslima18)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Lucas%20Amorim-89b4fa?style=flat-square&logo=linkedin&logoColor=1e1e2e)](https://www.linkedin.com/in/lucas-amorim-b09691173/)
-[![Email](https://img.shields.io/badge/Email-lucas.ala1999%40gmail.com-f5c2e7?style=flat-square&logo=gmail&logoColor=1e1e2e)](mailto:lucas.ala1999@gmail.com)
+<a href="https://github.com/lucaslima18"><img src="assets/badges/github.png" alt="GitHub: lucaslima18" height="20"></a>
+<a href="https://www.linkedin.com/in/lucas-amorim-b09691173/"><img src="assets/badges/linkedin.png" alt="LinkedIn: Lucas Amorim" height="20"></a>
+<a href="mailto:lucas.ala1999@gmail.com"><img src="assets/badges/email.png" alt="Email: lucas.ala1999@gmail.com" height="20"></a>
