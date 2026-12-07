@@ -261,7 +261,8 @@ else {
             Warn "Skipping powershell-core: this script is running on PowerShell 7. Run it from Windows PowerShell to remove it."
             continue
         }
-        choco uninstall $p -y --no-progress 2>&1 | ForEach-Object {
+        $extra = if ($ChocoUninstallArgs.ContainsKey($p)) { $ChocoUninstallArgs[$p] } else { @() }
+        choco uninstall $p -y --no-progress @extra 2>&1 | ForEach-Object {
             Write-Host "      $_" -ForegroundColor DarkGray
             Write-Log DEBUG "choco: $_"
         }

@@ -82,6 +82,13 @@ $RicePackages = @(
     'oh-my-posh'                 # terminal prompt
 )
 
+# Extra 'choco uninstall' arguments for packages with quirks.
+# windhawk: its own script already runs Windhawk's uninstaller; Chocolatey's auto uninstaller
+# then tries again, can't find the files and marks the uninstall as failed.
+$ChocoUninstallArgs = @{
+    'windhawk' = @('--skip-autouninstaller')
+}
+
 # Every file the installer copies, so the uninstaller can restore or remove it
 $RiceConfigDir = "$env:USERPROFILE\.config\catppuccin-rice"
 $AhkScript     = Join-Path $RiceConfigDir 'win-launcher.ahk'
