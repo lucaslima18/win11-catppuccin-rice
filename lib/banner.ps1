@@ -66,11 +66,11 @@ function Show-Credits {
     $label = '#a6adc8'   # subtext0
     $link  = '#74c7ec'   # sapphire
 
-    Write-Styled "    🔥 Salve seus guerreiros favoritos em um só lugar! 🚀" '#b4befe' -Bold -Italic -NewLine
+    Write-Styled "    🔥 Build a minimalist Catppuccin Mocha rice for Windows 11! 🚀" '#b4befe' -Bold -Italic -NewLine
     Write-Host ""
 
-    Write-Styled "    ⚡ " ; Write-Styled "Desenvolvido por: " $label -Bold
-    Write-Styled "Lucas Amorim (Kakaroto)" -Italic -NewLine
+    Write-Styled "    ⚡ " ; Write-Styled "Developed By: " $label -Bold
+    Write-Styled "Lucas Amorim (AKA: Kakaroto)" -Italic -NewLine
 
     Write-Styled "    📧 " ; Write-Styled "Email: " $label -Bold
     Write-Styled "lucas.ala1999@gmail.com" -Italic -NewLine

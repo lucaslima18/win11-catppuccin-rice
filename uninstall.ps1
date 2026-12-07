@@ -11,8 +11,8 @@
 #    - reinstalls packages the rice removed (e.g. PowerToys)
 #    - removes Chocolatey itself if the rice installed it
 #
-#  🔥 Salve seus guerreiros favoritos em um só lugar! 🚀
-#  ⚡ Desenvolvido por: Lucas Amorim (Kakaroto)
+#  🔥 Build a minimalist Catppuccin Mocha rice for Windows 11! 🚀
+#  ⚡ Developed By: Lucas Amorim (AKA: Kakaroto)
 #  📧 Email: lucas.ala1999@gmail.com
 #  🐙 GitHub: https://github.com/lucaslima18
 #  🔗 LinkedIn: https://www.linkedin.com/in/lucas-amorim-b09691173/

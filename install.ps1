@@ -2,8 +2,8 @@
 #  Catppuccin Mocha rice - installer
 #  Based on "Simple Windows 11 Catppuccin Mocha Rice" (r/desktops)
 #
-#  🔥 Salve seus guerreiros favoritos em um só lugar! 🚀
-#  ⚡ Desenvolvido por: Lucas Amorim (Kakaroto)
+#  🔥 Build a minimalist Catppuccin Mocha rice for Windows 11! 🚀
+#  ⚡ Developed By: Lucas Amorim (AKA: Kakaroto)
 #  📧 Email: lucas.ala1999@gmail.com
 #  🐙 GitHub: https://github.com/lucaslima18
 #  🔗 LinkedIn: https://www.linkedin.com/in/lucas-amorim-b09691173/
