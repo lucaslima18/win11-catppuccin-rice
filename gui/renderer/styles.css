@@ -1,0 +1,235 @@
+/* Catppuccin Mocha - https://catppuccin.com/palette/ */
+:root {
+  --rosewater: #f5e0dc; --flamingo: #f2cdcd; --pink: #f5c2e7; --mauve: #cba6f7;
+  --red: #f38ba8; --maroon: #eba0ac; --peach: #fab387; --yellow: #f9e2af;
+  --green: #a6e3a1; --teal: #94e2d5; --sky: #89dceb; --sapphire: #74c7ec;
+  --blue: #89b4fa; --lavender: #b4befe;
+  --text: #cdd6f4; --subtext1: #bac2de; --subtext0: #a6adc8;
+  --overlay2: #9399b2; --overlay1: #7f849c; --overlay0: #6c7086;
+  --surface2: #585b70; --surface1: #45475a; --surface0: #313244;
+  --base: #1e1e2e; --mantle: #181825; --crust: #11111b;
+  --mono: "JetBrainsMono NFP", "JetBrainsMono Nerd Font", "Cascadia Mono", Consolas, monospace;
+  --ui: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--base);
+  color: var(--text);
+  font-family: var(--ui);
+  font-size: 14px;
+}
+
+body { display: flex; flex-direction: column; }
+
+/* --- Title bar (the window controls are drawn by Windows on the right) --- */
+.titlebar {
+  -webkit-app-region: drag;
+  height: 38px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  background: var(--mantle);
+  border-bottom: 1px solid var(--surface0);
+}
+.titlebar .title { font-weight: 600; }
+.titlebar .subtitle { color: var(--overlay1); font-size: 12px; }
+.dots { display: flex; gap: 5px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.mauve { background: var(--mauve); } .pink { background: var(--pink); }
+.peach { background: var(--peach); } .blue { background: var(--blue); }
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  padding: 18px 20px 12px;
+}
+
+/* --- Hero ------------------------------------------------------------------ */
+.hero {
+  grid-column: 1;
+  background: var(--mantle);
+  border: 1px solid var(--surface0);
+  border-radius: 14px;
+  padding: 18px 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.logo {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 7.4px;
+  line-height: 1.1;
+  white-space: pre;
+}
+.tagline { color: var(--subtext0); margin: 12px 0 10px; }
+.status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface0);
+  color: var(--subtext0);
+}
+.chip.on  { background: var(--green); color: var(--crust); }
+.chip.off { background: var(--peach); color: var(--crust); }
+.status-detail { color: var(--overlay1); font-size: 12px; }
+
+/* --- Action cards ------------------------------------------------------------ */
+.actions { grid-column: 2; display: flex; flex-direction: column; gap: 12px; }
+.card {
+  background: var(--mantle);
+  border: 1px solid var(--surface0);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card.install   { border-left: 3px solid var(--green); }
+.card.uninstall { border-left: 3px solid var(--red); }
+.card-head { display: flex; gap: 12px; align-items: flex-start; }
+.card h2 { margin: 0 0 2px; font-size: 16px; }
+.card p  { margin: 0; color: var(--subtext0); font-size: 13px; line-height: 1.4; }
+.icon { flex: none; width: 24px; height: 24px; padding-top: 2px; }
+.icon svg { width: 22px; height: 22px; display: block; }
+.install .icon { color: var(--green); }
+.uninstall .icon { color: var(--red); }
+
+.check { display: flex; align-items: center; gap: 8px; color: var(--subtext1); font-size: 13px; }
+.check small { color: var(--overlay0); }
+.check input { accent-color: var(--mauve); width: 15px; height: 15px; }
+
+/* --- Buttons -------------------------------------------------------------- */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 14px;
+  color: var(--crust);
+  background: var(--surface1);
+  color: var(--text);
+  cursor: pointer;
+  transition: filter .15s, transform .05s;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.1); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.green { background: var(--green); color: var(--crust); }
+.btn.red   { background: var(--red);   color: var(--crust); }
+.btn.small { padding: 6px 10px; font-size: 12px; }
+
+.link {
+  font: inherit;
+  font-size: 12px;
+  background: none;
+  border: none;
+  color: var(--lavender);
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.link:hover { color: var(--mauve); text-decoration: underline; }
+
+/* --- Console -------------------------------------------------------------- */
+.console-wrap {
+  grid-column: 1 / span 2;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--crust);
+  border: 1px solid var(--surface0);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.console-head {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--mantle);
+  border-bottom: 1px solid var(--surface0);
+}
+.console-title { font-size: 12px; color: var(--subtext0); font-weight: 600; }
+.console-title.running::before { content: "● "; color: var(--yellow); }
+.console-title.ok::before      { content: "● "; color: var(--green); }
+.console-title.fail::before    { content: "● "; color: var(--red); }
+.spacer { flex: 1; }
+
+.console {
+  flex: 1;
+  min-height: 120px;
+  overflow: auto;
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.console::-webkit-scrollbar { width: 10px; }
+.console::-webkit-scrollbar-thumb { background: var(--surface1); border-radius: 5px; }
+
+.l-step { color: var(--mauve); font-weight: 700; }
+.l-ok   { color: var(--green); }
+.l-warn { color: var(--yellow); }
+.l-err  { color: var(--red); }
+.l-dim, .dim { color: var(--overlay0); }
+
+/* --- Prompt (Read-Host) --------------------------------------------------- */
+.prompt {
+  border-top: 1px solid var(--surface0);
+  background: var(--mantle);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.prompt-text { color: var(--yellow); font-family: var(--mono); font-size: 12px; }
+.prompt-row { display: flex; gap: 6px; }
+.prompt-row input {
+  flex: 1;
+  font: inherit;
+  background: var(--base);
+  color: var(--text);
+  border: 1px solid var(--surface1);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.prompt-row input:focus { outline: none; border-color: var(--mauve); }
+
+/* --- Footer --------------------------------------------------------------- */
+footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px 10px;
+  font-size: 12px;
+}
+
+/* --- Confirm dialog ------------------------------------------------------- */
+dialog {
+  background: var(--mantle);
+  color: var(--text);
+  border: 1px solid var(--surface1);
+  border-radius: 14px;
+  padding: 18px 20px;
+  max-width: 420px;
+}
+dialog::backdrop { background: rgba(17, 17, 27, .7); }
+dialog h3 { margin: 0 0 8px; }
+dialog p  { margin: 0 0 16px; color: var(--subtext0); line-height: 1.45; }
+.dialog-row { display: flex; justify-content: flex-end; gap: 8px; }

@@ -1,0 +1,39 @@
+{
+  "name": "win11-catppuccin",
+  "productName": "Win11 Catppuccin",
+  "version": "1.0.0",
+  "description": "Graphical installer for the Windows 11 Catppuccin Mocha rice",
+  "main": "main.js",
+  "author": "Lucas Amorim",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.lucaslima18.win11-catppuccin",
+    "productName": "Win11 Catppuccin",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "../launcher/icon.ico",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "portable": {
+      "artifactName": "win11-catppuccin.exe",
+      "requestExecutionLevel": "admin"
+    }
+  }
+}

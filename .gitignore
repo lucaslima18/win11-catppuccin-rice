@@ -13,3 +13,8 @@ taskbar-styler-settings.bak.reg
 launcher/native/*.obj
 launcher/native/*.res
 launcher/native/*.lib
+
+# Graphical installer (build with: cd gui; npm install; npm run dist)
+gui/node_modules/
+gui/dist/
+win11-catppuccin.exe

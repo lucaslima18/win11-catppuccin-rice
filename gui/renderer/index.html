@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Win11 Catppuccin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="titlebar">
+    <span class="dots"><i class="mauve"></i><i class="pink"></i><i class="peach"></i><i class="blue"></i></span>
+    <span class="title">Win11 Catppuccin</span>
+    <span class="subtitle">Mocha rice installer</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <pre class="logo" id="logo" aria-label="Catppuccin Mocha Rice"></pre>
+      <p class="tagline">A minimal Catppuccin Mocha rice for Windows 11, and a one-click way back.</p>
+      <div class="status" id="status">
+        <span class="chip" id="status-chip">checking…</span>
+        <span class="status-detail" id="status-detail"></span>
+      </div>
+    </section>
+
+    <section class="actions">
+      <article class="card install">
+        <div class="card-head">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg></span>
+          <div>
+            <h2>Install</h2>
+            <p>Top bar, floating dock, Win key launcher, Catppuccin themes. Everything is recorded so it can be undone.</p>
+          </div>
+        </div>
+        <button class="btn green" id="btn-install">Install the rice</button>
+      </article>
+
+      <article class="card uninstall">
+        <div class="card-head">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
+          <div>
+            <h2>Uninstall</h2>
+            <p>Puts Windows back exactly the way it was before the rice.</p>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="opt-keep"> Keep the programs installed <small>(-KeepPackages)</small></label>
+        <label class="check"><input type="checkbox" id="opt-all"> Remove every rice package, even without state.json <small>(-AllPackages)</small></label>
+        <button class="btn red" id="btn-uninstall">Uninstall</button>
+      </article>
+    </section>
+
+    <section class="console-wrap">
+      <div class="console-head">
+        <span class="console-title" id="console-title">Output</span>
+        <span class="spacer"></span>
+        <button class="link" id="btn-stop" hidden>Stop</button>
+        <button class="link" id="btn-clear">Clear</button>
+      </div>
+      <div class="console" id="console"><span class="dim">Choose Install or Uninstall. The script output shows up here.</span></div>
+
+      <div class="prompt" id="prompt" hidden>
+        <span class="prompt-text" id="prompt-text"></span>
+        <div class="prompt-row">
+          <input type="text" id="prompt-input" placeholder="Type an answer and press Enter" autocomplete="off">
+          <button class="btn small green" data-answer="y">Yes</button>
+          <button class="btn small red" data-answer="n">No</button>
+          <button class="btn small" data-answer="">Continue</button>
+          <button class="btn small" data-answer="skip">Skip</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button class="link" data-open="logs">Open logs</button>
+    <button class="link" data-open="folder">Open rice folder</button>
+    <button class="link" data-open="readme">README</button>
+    <span class="spacer"></span>
+    <span class="dim" id="version"></span>
+  </footer>
+
+  <dialog id="confirm">
+    <h3 id="confirm-title"></h3>
+    <p id="confirm-text"></p>
+    <div class="dialog-row">
+      <button class="btn" id="confirm-no">Cancel</button>
+      <button class="btn red" id="confirm-yes">Continue</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
