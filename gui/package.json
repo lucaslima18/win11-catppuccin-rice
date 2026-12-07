@@ -1,7 +1,7 @@
 {
   "name": "win11-catppuccin",
   "productName": "Win11 Catppuccin",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Graphical installer for the Windows 11 Catppuccin Mocha rice",
   "main": "main.js",
   "author": "Lucas Amorim",
