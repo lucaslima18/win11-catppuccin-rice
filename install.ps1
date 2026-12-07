@@ -14,7 +14,7 @@
 # ============================================================
 
 $ErrorActionPreference = 'Stop'
-$Root       = $PSScriptRoot
+$Root = $PSScriptRoot
 $ScriptName = 'install.ps1'
 . (Join-Path $Root 'lib\common.ps1')
 
@@ -51,7 +51,8 @@ if (-not (Get-Command choco -ErrorAction SilentlyContinue)) {
     $state.chocolatey_installed = $true
     Save-State $state
     Ok "Chocolatey installed"
-} else {
+}
+else {
     Ok "Chocolatey already installed"
 }
 
@@ -75,16 +76,20 @@ if (Test-ChocoPackage 'powertoys') {
             $state.removed_packages += 'powertoys'
             Save-State $state
             Ok "PowerToys uninstalled"
-        } else {
+        }
+        else {
             Warn "Could not uninstall PowerToys"
         }
-    } else {
+    }
+    else {
         Warn "Keeping PowerToys: disable PowerToys Run in its settings to free Alt + Space"
     }
-} elseif ($powerToys) {
+}
+elseif ($powerToys) {
     # Installed some other way (winget, Store, installer): don't touch it, just warn
     Warn "PowerToys is running. Disable PowerToys Run in its settings to free Alt + Space"
-} else {
+}
+else {
     Ok "No conflicts found"
 }
 
@@ -106,7 +111,8 @@ foreach ($p in $RicePackages) {
         $state.packages += $p
         Save-State $state          # saved after each package, so a crash mid-way is still tracked
         Ok $p
-    } else {
+    }
+    else {
         Warn "Failed: $p (run 'choco search $p' to check the package name)"
     }
 }
@@ -115,10 +121,11 @@ foreach ($p in $RicePackages) {
 Step "cute-borders"
 if ((Test-Path $CuteBordersDir) -and ($state.components -notcontains 'cute-borders')) {
     Ok "cute-borders was already installed before the rice (leaving it alone)"
-} else {
+}
+else {
     try {
         $release = Invoke-RestMethod 'https://api.github.com/repos/keifufu/cute-borders/releases/latest'
-        $asset   = $release.assets | Where-Object { $_.name -like '*.exe' } | Select-Object -First 1
+        $asset = $release.assets | Where-Object { $_.name -like '*.exe' } | Select-Object -First 1
         New-TrackedDirectory $state $CuteBordersDir
         if ($state.components -notcontains 'cute-borders') { Add-Component $state 'cute-borders' }
         $exe = Join-Path $CuteBordersDir 'cute-borders.exe'
@@ -130,7 +137,8 @@ if ((Test-Path $CuteBordersDir) -and ($state.components -notcontains 'cute-borde
         New-StartupShortcut 'cute-borders' $exe
         Start-Process $exe
         Ok "cute-borders $($release.tag_name) installed to $CuteBordersDir"
-    } catch {
+    }
+    catch {
         Warn "Could not download cute-borders: $($_.Exception.Message)"
     }
 }
@@ -140,12 +148,13 @@ if ((Test-Path $CuteBordersDir) -and ($state.components -notcontains 'cute-borde
 Step "Thide (hide the Windows taskbar)"
 if ((Test-Path $ThideDir) -and ($state.components -notcontains 'thide')) {
     Ok "Thide was already installed before the rice (leaving it alone)"
-} else {
+}
+else {
     try {
-        $arch    = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'x64' }
+        $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'x64' }
         $release = Invoke-RestMethod 'https://api.github.com/repos/amnweb/thide/releases/latest'
-        $asset   = $release.assets | Where-Object { $_.name -like "*$arch-portable.zip" } | Select-Object -First 1
-        $zip     = Join-Path $env:TEMP $asset.name
+        $asset = $release.assets | Where-Object { $_.name -like "*$arch-portable.zip" } | Select-Object -First 1
+        $zip = Join-Path $env:TEMP $asset.name
         Invoke-WebRequest $asset.browser_download_url -OutFile $zip
         New-TrackedDirectory $state $ThideDir
         if ($state.components -notcontains 'thide') { Add-Component $state 'thide' }
@@ -157,7 +166,8 @@ if ((Test-Path $ThideDir) -and ($state.components -notcontains 'thide')) {
         Start-Process $exe -ArgumentList 'start' -WindowStyle Hidden
         Start-Process $exe -ArgumentList 'enable-autostart' -WindowStyle Hidden -Wait
         Ok "Thide $($release.tag_name) installed to $ThideDir (taskbar hidden, starts with Windows)"
-    } catch {
+    }
+    catch {
         Warn "Could not install Thide: $($_.Exception.Message)"
     }
 }
@@ -171,7 +181,8 @@ foreach ($c in $Configs) {
 
     if (-not (Test-Path $c.To)) {
         Register-NewFile $state $c.To                     # didn't exist: uninstall deletes it
-    } elseif (($state.created_paths -notcontains $c.To) -and -not (Test-Path "$($c.To).bak")) {
+    }
+    elseif (($state.created_paths -notcontains $c.To) -and -not (Test-Path "$($c.To).bak")) {
         # Your own file: back it up once, uninstall puts it back
         Copy-Item $c.To "$($c.To).bak" -Force
         Write-Log INFO "Backup: $($c.To).bak"
@@ -198,8 +209,9 @@ if (Test-Path $yasbConfig) {
 
     $primary = $screens | Where-Object { $_.Primary }
     if ($primary.Bounds.Height -gt $primary.Bounds.Width) {
-        $fullBar = '*';       $compactBar = 'primary'
-    } else {
+        $fullBar = '*'; $compactBar = 'primary'
+    }
+    else {
         $fullBar = 'primary'; $compactBar = '*'
     }
 
@@ -209,7 +221,8 @@ if (Test-Path $yasbConfig) {
     # Write UTF-8 without BOM (Windows PowerShell 5.1 would add one with Set-Content)
     [System.IO.File]::WriteAllText($yasbConfig, $text, $Utf8NoBom)
     Ok "Full bar -> '$fullBar', compact bar -> '$compactBar'"
-} else {
+}
+else {
     Warn "YASB config not found, skipping monitor detection"
 }
 
@@ -233,7 +246,8 @@ try {
         }
         $settings = Get-Content $FlowSettings -Raw -Encoding UTF8 | ConvertFrom-Json
         $settings | Add-Member -NotePropertyName Theme -NotePropertyValue $FlowThemeName -Force
-    } else {
+    }
+    else {
         # First run: Flow fills in every other setting with its defaults
         Register-NewFile $state $FlowSettings
         $settings = [PSCustomObject]@{ Theme = $FlowThemeName }
@@ -245,10 +259,12 @@ try {
     if ($flowExe) {
         Start-Process $flowExe
         Ok "Flow Launcher started (Alt + Space)"
-    } else {
+    }
+    else {
         Warn "Flow.Launcher.exe not found. Open Flow Launcher from the Start menu."
     }
-} catch {
+}
+catch {
     Warn "Could not set up the Flow Launcher theme: $($_.Exception.Message)"
 }
 
@@ -265,7 +281,8 @@ if ($yasbExe) {
         New-StartupShortcut 'yasb' $yasbExe
     }
     Ok "YASB started and set to start with Windows ($yasbExe)"
-} else {
+}
+else {
     Warn "yasb.exe not found. Open YASB from the Start menu."
 }
 

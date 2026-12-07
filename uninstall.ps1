@@ -33,7 +33,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Root       = $PSScriptRoot
+$Root = $PSScriptRoot
 $ScriptName = 'uninstall.ps1'
 . (Join-Path $Root 'lib\common.ps1')
 
@@ -77,10 +77,11 @@ if (-not $Force) {
     Write-Host "    - restore your original config files and delete the ones the rice created"
     if ($KeepPackages) {
         Write-Host "    - keep every program installed (-KeepPackages)"
-    } else {
-        if ($state.packages.Count -gt 0)         { Write-Host "    - uninstall: $($state.packages -join ', ')" }
+    }
+    else {
+        if ($state.packages.Count -gt 0) { Write-Host "    - uninstall: $($state.packages -join ', ')" }
         if ($state.removed_packages.Count -gt 0) { Write-Host "    - reinstall: $($state.removed_packages -join ', ')" }
-        if ($state.chocolatey_installed)         { Write-Host "    - remove Chocolatey (the rice installed it)" }
+        if ($state.chocolatey_installed) { Write-Host "    - remove Chocolatey (the rice installed it)" }
     }
     $answer = Read-Host "`nContinue? [y/N]"
     if ($answer -notmatch '^(y|yes|s|sim)$') {
@@ -94,7 +95,7 @@ Write-Log INFO "Confirmed"
 # --- 1. Thide: bring the taskbar back --------------------------------------
 Step "Thide (restore the Windows taskbar)"
 $thideExe = Get-ChildItem $ThideDir -Filter 'thide.exe' -Recurse -ErrorAction SilentlyContinue |
-    Select-Object -First 1 -ExpandProperty FullName
+Select-Object -First 1 -ExpandProperty FullName
 if ($thideExe -and (($state.components -contains 'thide') -or $AllPackages)) {
     Start-Process $thideExe -ArgumentList 'disable-autostart' -WindowStyle Hidden -Wait
     Start-Process $thideExe -ArgumentList 'stop' -WindowStyle Hidden -Wait     # stop restores the taskbar
@@ -102,9 +103,11 @@ if ($thideExe -and (($state.components -contains 'thide') -or $AllPackages)) {
     Get-Process thide -ErrorAction SilentlyContinue | Stop-Process -Force
     Remove-Item $ThideDir -Recurse -Force
     Ok "Taskbar restored and Thide removed"
-} elseif ($thideExe) {
+}
+elseif ($thideExe) {
     Ok "Thide was there before the rice (leaving it alone)"
-} else {
+}
+else {
     Ok "Thide not found (nothing to do)"
 }
 
@@ -114,7 +117,8 @@ if (($state.components -contains 'cute-borders') -or ($AllPackages -and (Test-Pa
     Get-Process cute-borders -ErrorAction SilentlyContinue | Stop-Process -Force
     Remove-Item $CuteBordersDir -Recurse -Force -ErrorAction SilentlyContinue
     Ok "cute-borders stopped and removed (window borders go back to normal)"
-} else {
+}
+else {
     Ok "Nothing to do"
 }
 
@@ -154,7 +158,8 @@ foreach ($path in $created) {
     if ((Test-Path $path -PathType Container) -and -not (Get-ChildItem $path -Force)) {
         Remove-Item $path -Force
         Ok "Removed empty folder $path"
-    } elseif (Test-Path $path -PathType Container) {
+    }
+    elseif (Test-Path $path -PathType Container) {
         Warn "Kept $path (it has files that are not from the rice)"
     }
 }
@@ -164,9 +169,11 @@ Step "Packages"
 $chocoReady = [bool](Get-Command choco -ErrorAction SilentlyContinue)
 if ($KeepPackages) {
     Ok "Keeping all programs (-KeepPackages)"
-} elseif (-not $chocoReady -and ($state.packages.Count + $state.removed_packages.Count) -gt 0) {
+}
+elseif (-not $chocoReady -and ($state.packages.Count + $state.removed_packages.Count) -gt 0) {
     Warn "Chocolatey not found, can't change packages: $(($state.packages + $state.removed_packages) -join ', ')"
-} else {
+}
+else {
     $installedByRice = @($state.packages)     # what the rice installed, before removing anything
 
     # Reverse order: things installed last go first
@@ -185,7 +192,8 @@ if ($KeepPackages) {
         if ($LASTEXITCODE -eq 0) {
             $remaining.Remove($p)
             Ok "Uninstalled $p"
-        } else {
+        }
+        else {
             Warn "Failed to uninstall $p (it stays in state.json, run the uninstaller again later)"
         }
     }
@@ -207,7 +215,8 @@ if ($KeepPackages) {
         if ($LASTEXITCODE -eq 0) {
             $stillRemoved.Remove($p)
             Ok "Reinstalled $p"
-        } else {
+        }
+        else {
             Warn "Failed to reinstall $p (it stays in state.json, run the uninstaller again later)"
         }
     }
@@ -223,7 +232,8 @@ if ($state.chocolatey_installed -and -not $KeepPackages) {
     if ($others.Count -gt 0) {
         # Something was installed with Chocolatey after the rice: removing it would break that
         Warn "Keeping Chocolatey: it still manages $($others.Name -join ', ')"
-    } else {
+    }
+    else {
         Remove-Item $chocoRoot -Recurse -Force -ErrorAction SilentlyContinue
         foreach ($scope in 'User', 'Machine') {
             foreach ($var in 'ChocolateyInstall', 'ChocolateyLastPathUpdate', 'ChocolateyToolsLocation') {
@@ -238,7 +248,8 @@ if ($state.chocolatey_installed -and -not $KeepPackages) {
         $state.chocolatey_installed = $false
         Ok "Chocolatey removed (it was installed by the rice)"
     }
-} else {
+}
+else {
     Ok "Chocolatey was already there before the rice (keeping it)"
 }
 
@@ -247,11 +258,12 @@ Step "State"
 $pending = $state.packages.Count + $state.removed_packages.Count + [int]$state.chocolatey_installed
 if ($KeepPackages -or $pending -gt 0) {
     # Keep what is still to be undone, so running the uninstaller again finishes the job
-    $state.components    = @()
+    $state.components = @()
     $state.created_paths = @()
     Save-State $state
     Ok "state.json kept with what is still pending"
-} else {
+}
+else {
     Remove-Item $StateFile -Force -ErrorAction SilentlyContinue
     Ok "Everything undone, state.json removed"
 }
