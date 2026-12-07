@@ -46,7 +46,7 @@ It was inspired by the *Simple Windows 11 Catppuccin Mocha Rice* post by u/strak
 
 Highlights:
 
-- **One-click install** from `win11-catppuccin-tui.exe` or a single PowerShell command
+- **One-click install** from a window (`win11-catppuccin.exe`), a terminal menu (`win11-catppuccin-tui.exe`) or a single PowerShell command
 - **Real uninstall**: every change is recorded in `state.json`, and the uninstaller undoes exactly that list
 - **Multi-monitor aware**: a full bar on landscape screens, a compact one on portrait screens
 - **Logs for every run**, with system-style timestamps
@@ -91,9 +91,15 @@ Or download the ZIP from GitHub and extract it.
 
 ### 2. Run it
 
-You can use the executable or the scripts. Both do exactly the same thing.
+There are three ways to run it. They all do exactly the same thing: pick the one you like.
 
-#### Option A: `win11-catppuccin-tui.exe` (recommended)
+#### Option A: `win11-catppuccin.exe` (window)
+
+A Catppuccin Mocha window with **Install** and **Uninstall** buttons. It shows the script output live, in color, and the script's questions appear as buttons (Yes / No / Continue / Skip).
+
+The `.exe` is about 90 MB (it carries its own Chromium), so it is not stored in git. Download it from the [Releases](https://github.com/lucaslima18/win11-catppuccin-rice/releases) page or [build it](#building-the-launchers), then put it in the project folder, next to `install.ps1`, and double-click it. Windows asks for administrator rights.
+
+#### Option B: `win11-catppuccin-tui.exe` (terminal)
 
 Double-click **`win11-catppuccin-tui.exe`**. Windows asks for administrator rights, then the menu opens:
 
@@ -109,9 +115,9 @@ Press the number; there's no need to hit Enter.
 > The first time you open it, Windows SmartScreen may say *"Windows protected your PC"*, because the `.exe` is not digitally signed. Click **More info → Run anyway**. It only happens once.
 
 > [!IMPORTANT]
-> Keep `win11-catppuccin-tui.exe` inside the project folder. It only opens `menu.ps1`, so it needs the other files next to it.
+> Keep both `.exe` files inside the project folder. They only run the scripts, so they need the other files next to them.
 
-#### Option B: PowerShell scripts
+#### Option C: PowerShell scripts
 
 Open **PowerShell as administrator** in the project folder, then allow scripts for this window only:
 
@@ -248,7 +254,8 @@ Some things can't be automated yet:
 
 ```
 win11-catppuccin-rice/
-├── win11-catppuccin-tui.exe  # double-click launcher (opens menu.ps1 as administrator)
+├── win11-catppuccin-tui.exe  # terminal launcher (opens menu.ps1 as administrator)
+├── win11-catppuccin.exe  # window launcher, built from gui/ (git-ignored)
 ├── menu.ps1              # interactive menu
 ├── install.ps1           # installer
 ├── uninstall.ps1         # uninstaller
@@ -263,18 +270,42 @@ win11-catppuccin-rice/
 │   └── taskbar-styler.json  # dock style for the Windows 11 Taskbar Styler mod
 ├── ahk/
 │   └── win-launcher.ahk  # Win key opens Flow Launcher
+├── gui/                  # the window (Electron)
+│   ├── main.js           # runs the scripts and streams their output
+│   ├── preload.js        # the small API the page can call
+│   ├── renderer/         # page: index.html, styles.css, app.js
+│   └── package.json      # Electron and electron-builder settings
+├── tools/
+│   └── make_badges.py    # regenerates assets/badges
 ├── launcher/
 │   ├── Launcher.cs       # launcher source (C#, used by build.ps1)
 │   ├── app.manifest      # asks for administrator rights
 │   ├── icon.ico          # app icon
 │   └── native/           # launcher source (C), cross-compiled with LLVM
 └── assets/
-    └── logo.svg          # README logo
+    ├── logo.svg          # README logo
+    ├── badges/           # README badges (SVG)
+    └── icons/            # icons used by the badges
 ```
 
 Created on your machine and git-ignored: `state.json`, `logs/` and, if you already used Taskbar Styler, `taskbar-styler-settings.bak.reg`.
 
-## Building the launcher
+## Building the launchers
+
+### The window (`win11-catppuccin.exe`)
+
+Needs [Node.js](https://nodejs.org/) (LTS). From the project folder:
+
+```powershell
+cd gui
+npm install
+npm start          # try it without building (run the terminal as administrator to install)
+npm run dist       # builds gui\dist\win11-catppuccin.exe
+```
+
+Copy `gui\dist\win11-catppuccin.exe` to the project folder.
+
+### The terminal menu (`win11-catppuccin-tui.exe`)
 
 `win11-catppuccin-tui.exe` is included, but you can rebuild it yourself.
 
