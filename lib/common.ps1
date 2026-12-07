@@ -74,21 +74,35 @@ $RicePackages = @(
     'nerd-fonts-jetbrainsmono',  # font for the bar and the terminal
     'powershell-core',           # PowerShell 7
     'yasb',                      # top bar
-    'windhawk',                  # Start menu / notification tweaks
-    'flow-launcher',             # app launcher (rofi-like), Alt + Space
+    'windhawk',                  # turns the Windows taskbar into a dock (Taskbar Styler mod)
+    'flow-launcher',             # app launcher (rofi-like), Win key or Alt + Space
+    'autohotkey',                # makes the Win key open Flow Launcher
+    'librehardwaremonitor',      # CPU temperature for the bar
     'fastfetch',                 # terminal fetch
     'oh-my-posh'                 # terminal prompt
 )
 
 # Every file the installer copies, so the uninstaller can restore or remove it
+$RiceConfigDir = "$env:USERPROFILE\.config\catppuccin-rice"
+$AhkScript     = Join-Path $RiceConfigDir 'win-launcher.ahk'
 $Configs = @(
     @{ From = 'yasb\config.yaml';         To = "$env:USERPROFILE\.config\yasb\config.yaml" },
     @{ From = 'yasb\styles.css';          To = "$env:USERPROFILE\.config\yasb\styles.css" },
-    @{ From = 'yasb\.env';                To = "$env:USERPROFILE\.config\yasb\.env" },   # create it from yasb\.env.example
+    @{ From = 'ahk\win-launcher.ahk';     To = $AhkScript },
     @{ From = 'cute-borders\config.yaml'; To = "$env:USERPROFILE\.cuteborders\config.yaml" },
     @{ From = 'fastfetch\config.jsonc';   To = "$env:USERPROFILE\.config\fastfetch\config.jsonc" }
 )
 
+# Windhawk keeps each mod's settings in the registry: <WindhawkModsKey>\<mod id>\Settings
+$WindhawkModsKey     = 'HKLM:\SOFTWARE\Windhawk\Engine\Mods'
+$TaskbarStylerId     = 'windows-11-taskbar-styler'
+$TaskbarStylerConfig = Join-Path $Root 'windhawk\taskbar-styler.json'
+
+# LibreHardwareMonitor: web server on localhost:8085, read by the YASB cpu_temp widget
+$LhmPort     = 8085
+$LhmTaskName = 'LibreHardwareMonitor'     # same name LHM uses for its own "Run on Windows startup"
+
+# Legacy: Thide hid the taskbar in older versions of the rice (uninstall still cleans it up)
 $ThideDir       = Join-Path $env:LOCALAPPDATA 'thide'
 $CuteBordersDir = Join-Path $env:LOCALAPPDATA 'cute-borders'
 $StartupDir     = [Environment]::GetFolderPath('Startup')
@@ -107,8 +121,9 @@ $FlowThemeUrl   = 'https://raw.githubusercontent.com/catppuccin/flow-launcher/ma
 #   chocolatey_installed  Chocolatey itself was installed by the rice
 #   packages              Chocolatey packages the rice installed (pre-existing ones are not listed)
 #   removed_packages      packages the rice removed (e.g. PowerToys), reinstalled on uninstall
-#   components            things the rice added outside Chocolatey (thide, cute-borders, yasb-autostart, ...)
+#   components            things the rice added outside Chocolatey (cute-borders, yasb-autostart, taskbar-styler, ...)
 #   created_paths         files and folders that did not exist before the rice
+#   registry              registry values the rice changed, with what they were before
 function Get-State {
     $state = @{
         chocolatey_installed = $false
@@ -116,6 +131,7 @@ function Get-State {
         removed_packages     = @()
         components           = @()
         created_paths        = @()
+        registry             = @()
     }
     if (Test-Path $StateFile) {
         $saved = Get-Content $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -135,8 +151,9 @@ function Save-State($state) {
         removed_packages     = @($state.removed_packages | Select-Object -Unique)
         components           = @($state.components | Select-Object -Unique)
         created_paths        = @($state.created_paths | Select-Object -Unique)
+        registry             = @($state.registry)
         updated_at           = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
-    } | ConvertTo-Json
+    } | ConvertTo-Json -Depth 5
     [System.IO.File]::WriteAllText($StateFile, $json, $Utf8NoBom)
 }
 
@@ -178,6 +195,9 @@ function Find-YasbExe {
 }
 
 function Find-FlowExe {
+    # The launcher stub in the root folder survives updates (the app-x.y.z folders change)
+    $stub = "$env:LOCALAPPDATA\FlowLauncher\Flow.Launcher.exe"
+    if (Test-Path $stub) { return $stub }
     Get-ChildItem "$env:LOCALAPPDATA\FlowLauncher" -Filter 'Flow.Launcher.exe' -Recurse -ErrorAction SilentlyContinue |
         Sort-Object LastWriteTime -Descending |
         Select-Object -First 1 -ExpandProperty FullName
@@ -189,4 +209,115 @@ function New-StartupShortcut($name, $target, $arguments = '') {
     $shortcut.TargetPath = $target
     $shortcut.Arguments  = $arguments
     $shortcut.Save()
+}
+
+# Creates a startup shortcut once and records it, so uninstall removes it
+function Add-TrackedStartupShortcut($state, $name, $target, $arguments = '') {
+    $lnk = Join-Path $StartupDir "$name.lnk"
+    if (Test-Path $lnk) { return }
+    Register-NewFile $state $lnk
+    New-StartupShortcut $name $target $arguments
+}
+
+function Find-AhkExe {
+    # AutoHotkey v2 installs to Program Files\AutoHotkey\v2
+    Get-ChildItem "$env:ProgramFiles\AutoHotkey" -Filter 'AutoHotkey64.exe' -Recurse -ErrorAction SilentlyContinue |
+        Sort-Object { $_.FullName -notmatch '\\v2\\' } |
+        Select-Object -First 1 -ExpandProperty FullName
+}
+
+function Find-LhmExe {
+    $chocoRoot = if ($env:ChocolateyInstall) { $env:ChocolateyInstall } else { "$env:ProgramData\chocolatey" }
+    $dirs = @("$chocoRoot\lib\librehardwaremonitor", "$env:ProgramFiles\LibreHardwareMonitor")
+    Get-ChildItem $dirs -Filter 'LibreHardwareMonitor.exe' -Recurse -ErrorAction SilentlyContinue |
+        Select-Object -First 1 -ExpandProperty FullName
+}
+
+# Latest release of a GitHub repo, without the GitHub API (its 60 requests/hour limit
+# made downloads fail with 403). github.com/<repo>/releases/latest redirects to the
+# newest tag, and the expanded_assets page lists the download links.
+function Get-LatestGitHubAsset($repo, $assetPattern) {
+    $resp  = Invoke-WebRequest "https://github.com/$repo/releases/latest" -UseBasicParsing
+    $final = if ($resp.BaseResponse.ResponseUri) { $resp.BaseResponse.ResponseUri.AbsoluteUri }   # Windows PowerShell 5.1
+             else { $resp.BaseResponse.RequestMessage.RequestUri.AbsoluteUri }                   # PowerShell 7
+    $tag   = $final -replace '^.*/releases/tag/', ''
+    $html  = (Invoke-WebRequest "https://github.com/$repo/releases/expanded_assets/$tag" -UseBasicParsing).Content
+    $link  = [regex]::Matches($html, "/$repo/releases/download/[^`"]+") | ForEach-Object { $_.Value } |
+        Where-Object { ($_ -split '/')[-1] -like $assetPattern } | Select-Object -First 1
+    if (-not $link) { throw "no asset matching '$assetPattern' in $repo $tag" }
+    return @{ Tag = $tag; Url = "https://github.com$link"; Name = ($link -split '/')[-1] }
+}
+
+# Sets a registry value and records what was there before (only the first time),
+# so uninstall.ps1 can put the original back or delete the value.
+function Set-TrackedRegistryValue($state, $path, $name, $value, $type = 'DWord') {
+    $record = $null
+    $known = $state.registry | Where-Object { $_.path -eq $path -and $_.name -eq $name }
+    if (-not $known) {
+        $item = Get-ItemProperty -Path $path -Name $name -ErrorAction SilentlyContinue
+        $record = [PSCustomObject]@{
+            path    = $path
+            name    = $name
+            existed = [bool]$item
+            value   = if ($item) { $item.$name } else { $null }
+            type    = $type
+        }
+        $state.registry += $record
+        Save-State $state
+    }
+    try {
+        if (-not (Test-Path $path)) { New-Item -Path $path -Force | Out-Null }
+        Set-ItemProperty -Path $path -Name $name -Value $value -Type $type
+    }
+    catch {
+        # Nothing changed, so there is nothing for uninstall to undo
+        if ($record) {
+            $state.registry = @($state.registry | Where-Object { $_ -ne $record })
+            Save-State $state
+        }
+        throw
+    }
+}
+
+# Writes a Windhawk mod's settings the same way the Windhawk UI does:
+# nested settings are flattened (controlStyles[0].styles[1]), numbers and
+# booleans become DWORDs, the rest strings, and SettingsChangeTime tells
+# the running mod to reload them.
+function ConvertTo-WindhawkFlatSettings($settings) {
+    $flat = [ordered]@{}
+    function Add-Flat($value, $key) {
+        if ($value -is [System.Collections.IList]) {
+            for ($i = 0; $i -lt $value.Count; $i++) { Add-Flat $value[$i] "$key[$i]" }
+        }
+        elseif ($value -is [System.Management.Automation.PSCustomObject]) {   # a JSON object
+            foreach ($p in $value.PSObject.Properties) {
+                Add-Flat $p.Value $(if ($key) { "$key.$($p.Name)" } else { $p.Name })
+            }
+        }
+        elseif ($value -is [bool]) { $flat[$key] = [int]$value }
+        else { $flat[$key] = $value }
+    }
+    Add-Flat $settings ''
+    return $flat
+}
+
+function Set-WindhawkModSettings($modId, $settings) {
+    $flat = ConvertTo-WindhawkFlatSettings $settings
+
+    $modKey      = Join-Path $WindhawkModsKey $modId
+    $settingsKey = Join-Path $modKey 'Settings'
+    if (Test-Path $settingsKey) { Remove-Item $settingsKey -Recurse -Force }
+    New-Item -Path $settingsKey -Force | Out-Null
+    foreach ($k in $flat.Keys) {
+        $v = $flat[$k]
+        if ($v -is [int] -or $v -is [long]) {
+            New-ItemProperty -Path $settingsKey -Name $k -Value ([int]$v) -PropertyType DWord -Force | Out-Null
+        }
+        else {
+            New-ItemProperty -Path $settingsKey -Name $k -Value ([string]$v) -PropertyType String -Force | Out-Null
+        }
+    }
+    $now = [int]([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() -band 0x7FFFFFFF)
+    New-ItemProperty -Path $modKey -Name 'SettingsChangeTime' -Value $now -PropertyType DWord -Force | Out-Null
+    return $flat.Count
 }

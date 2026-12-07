@@ -1,0 +1,15 @@
+{
+  "theme": "DockLike",
+  "controlStyles": [
+    {
+      "target": "Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton]",
+      "styles": ["Visibility=Collapsed"]
+    },
+    {
+      "target": "StackPanel#SystemTrayFrameGrid, Grid#SystemTrayFrameGrid",
+      "styles": ["MaxWidth=0"]
+    }
+  ],
+  "styleConstants": [],
+  "themeResourceVariables": []
+}

@@ -2,8 +2,9 @@
 #  Catppuccin Mocha rice - uninstaller
 #  Puts the machine back the way it was before install.ps1,
 #  using what install.ps1 recorded in state.json:
-#    - brings the Windows taskbar back (stops Thide)
-#    - removes only what the rice added (Thide, cute-borders, autostart entries)
+#    - brings the normal Windows taskbar back (dock style, search box, Task view)
+#    - removes only what the rice added (cute-borders, the Win key launcher,
+#      LibreHardwareMonitor's startup task, autostart entries; Thide from older versions)
 #    - restores your original config files from the .bak backups
 #      and deletes the files and folders the rice created
 #    - uninstalls only the Chocolatey packages the rice installed
@@ -72,7 +73,7 @@ if (-not (Test-Path $StateFile) -and -not $AllPackages) {
 
 if (-not $Force) {
     Write-Host "`nThis will put the machine back the way it was before the rice:" -ForegroundColor Yellow
-    Write-Host "    - bring back the Windows taskbar"
+    Write-Host "    - bring back the normal Windows taskbar (no dock style, search box and Task view back)"
     if ($state.components.Count -gt 0) { Write-Host "    - remove: $($state.components -join ', ')" }
     Write-Host "    - restore your original config files and delete the ones the rice created"
     if ($KeepPackages) {
@@ -92,8 +93,66 @@ if (-not $Force) {
 }
 Write-Log INFO "Confirmed"
 
-# --- 1. Thide: bring the taskbar back --------------------------------------
-Step "Thide (restore the Windows taskbar)"
+# --- 1. Taskbar: dock style and registry values back to how they were --------
+Step "Taskbar (remove the dock style)"
+$modKey = Join-Path $WindhawkModsKey $TaskbarStylerId
+$stylerBackup = Join-Path $Root 'taskbar-styler-settings.bak.reg'
+if ($state.components -contains 'taskbar-styler') {
+    # The rice asked you to install the mod: remove it the way Windhawk does
+    foreach ($key in $modKey, "HKLM:\SOFTWARE\Windhawk\Engine\ModsWritable\$TaskbarStylerId") {
+        if (Test-Path $key) { Remove-Item $key -Recurse -Force }
+    }
+    Remove-Item "$env:ProgramData\Windhawk\ModsSource\$TaskbarStylerId.wh.cpp" -Force -ErrorAction SilentlyContinue
+    Get-ChildItem "$env:ProgramData\Windhawk\Engine\Mods" -Filter "${TaskbarStylerId}_*.dll" -Recurse -ErrorAction SilentlyContinue |
+        Remove-Item -Force -ErrorAction SilentlyContinue
+    Ok "Removed the Windhawk Taskbar Styler mod"
+}
+elseif (Test-Path $stylerBackup) {
+    # You had the mod before the rice: your own settings come back
+    & reg.exe import $stylerBackup 2>&1 | Out-Null
+    if ($LASTEXITCODE -eq 0) {
+        $now = [int]([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() -band 0x7FFFFFFF)
+        New-ItemProperty -Path $modKey -Name 'SettingsChangeTime' -Value $now -PropertyType DWord -Force | Out-Null
+        Remove-Item $stylerBackup -Force
+        Ok "Restored your own Taskbar Styler settings"
+    }
+    else {
+        Warn "Could not restore your Taskbar Styler settings from $stylerBackup"
+    }
+}
+else {
+    Ok "Taskbar Styler: nothing to do"
+}
+
+# Registry values the rice changed (search box, Task view, Widgets, alignment), newest first
+$records = @($state.registry)
+[array]::Reverse($records)
+$failed = @()
+foreach ($r in $records) {
+    try {
+        if ($r.existed) {
+            Set-ItemProperty -Path $r.path -Name $r.name -Value $r.value -Type $r.type
+            Ok "Restored $($r.name) = $($r.value)"
+        }
+        else {
+            Remove-ItemProperty -Path $r.path -Name $r.name -ErrorAction SilentlyContinue
+            Ok "Removed $($r.name) (Windows default again)"
+        }
+    }
+    catch {
+        Warn "Could not restore $($r.name): $($_.Exception.Message)"
+        $failed += $r
+    }
+}
+$state.registry = $failed
+Save-State $state
+if ($records.Count -gt 0) {
+    Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue   # restarts by itself with the old taskbar
+    Ok "Explorer restarted"
+}
+
+# --- 1.1 Thide (older versions of the rice hid the taskbar with it) ---------
+Step "Thide (legacy)"
 $thideExe = Get-ChildItem $ThideDir -Filter 'thide.exe' -Recurse -ErrorAction SilentlyContinue |
 Select-Object -First 1 -ExpandProperty FullName
 if ($thideExe -and (($state.components -contains 'thide') -or $AllPackages)) {
@@ -122,9 +181,23 @@ else {
     Ok "Nothing to do"
 }
 
-# --- 3. YASB and Flow Launcher (stop them before touching their files) -----
-Step "Stopping YASB and Flow Launcher"
-Get-Process yasb, Flow.Launcher -ErrorAction SilentlyContinue | Stop-Process -Force
+# --- 2.1 LibreHardwareMonitor startup task ---------------------------------
+Step "LibreHardwareMonitor"
+if (($state.components -contains 'lhm-autostart') -and (Get-ScheduledTask -TaskName $LhmTaskName -ErrorAction SilentlyContinue)) {
+    Unregister-ScheduledTask -TaskName $LhmTaskName -Confirm:$false
+    Ok "Removed the startup task '$LhmTaskName'"
+}
+else {
+    Ok "No startup task from the rice"
+}
+
+# --- 3. Stop the rice's programs before touching their files ---------------
+Step "Stopping YASB, Flow Launcher, LibreHardwareMonitor and the Win key launcher"
+Get-Process yasb, Flow.Launcher, LibreHardwareMonitor -ErrorAction SilentlyContinue | Stop-Process -Force
+# Only the AutoHotkey instance running the rice's script, not other scripts you may have
+Get-CimInstance Win32_Process -Filter "Name LIKE 'AutoHotkey%'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -like '*win-launcher.ahk*' } |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 Ok "Stopped"
 
 # --- 4. Config files -------------------------------------------------------
@@ -133,11 +206,14 @@ if ($AllPackages) {
     # No state.json: the rice's own files are the ones with no .bak next to them.
     # Worked out before the backups are moved back, so your originals are never deleted.
     $legacyFiles = @($Configs | ForEach-Object { $_.To } | Where-Object { -not (Test-Path "$_.bak") })
-    $legacyFiles += $FlowThemeFile, (Join-Path $StartupDir 'yasb.lnk'), (Join-Path $StartupDir 'cute-borders.lnk')
+    $legacyFiles += $FlowThemeFile
+    $legacyFiles += @('yasb', 'cute-borders', 'flow-launcher', 'win-launcher') | ForEach-Object { Join-Path $StartupDir "$_.lnk" }
 }
 
 # Your originals come back from the .bak backups
 $backups = @($Configs | ForEach-Object { $_.To }) + $FlowSettings
+$lhmExe = Find-LhmExe
+if ($lhmExe) { $backups += [System.IO.Path]::ChangeExtension($lhmExe, '.config') }
 foreach ($file in $backups) {
     if (Test-Path "$file.bak") {
         Move-Item "$file.bak" $file -Force
@@ -255,7 +331,7 @@ else {
 
 # --- 7. State --------------------------------------------------------------
 Step "State"
-$pending = $state.packages.Count + $state.removed_packages.Count + [int]$state.chocolatey_installed
+$pending = $state.packages.Count + $state.removed_packages.Count + [int]$state.chocolatey_installed + @($state.registry).Count
 if ($KeepPackages -or $pending -gt 0) {
     # Keep what is still to be undone, so running the uninstaller again finishes the job
     $state.components = @()
