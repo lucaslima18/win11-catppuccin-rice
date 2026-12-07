@@ -1,0 +1,178 @@
+# ============================================================
+#  YASB - Catppuccin Mocha
+#  Two bars:
+#    full-bar    -> landscape monitor (desktops, open apps, clock, weather, tray, volume)
+#    compact-bar -> portrait monitor  (desktops, clock)
+#  '__FULL_BAR__' and '__COMPACT_BAR__' are replaced by install.ps1
+#  with 'primary' or '*' depending on how the monitors are set up.
+#  Secrets (weather API key, location) live in the .env file next to this one.
+# ============================================================
+
+watch_stylesheet: true
+watch_config: true
+debug: false
+
+bars:
+  full-bar:
+    enabled: true
+    screens: ['__FULL_BAR__']
+    class_name: "yasb-bar"
+    alignment:
+      position: "top"
+      align: "center"
+    blur_effect:
+      enabled: false
+    window_flags:
+      always_on_top: false
+      windows_app_bar: true        # windows don't go under the bar
+      hide_on_fullscreen: true
+    dimensions:
+      width: "100%"
+      height: 32
+    padding:
+      top: 4
+      left: 8
+      bottom: 0
+      right: 8
+    widgets:
+      left:   ["desktops", "taskbar"]
+      center: ["clock"]
+      right:  ["weather", "systray", "volume"]
+
+  compact-bar:
+    enabled: true
+    screens: ['__COMPACT_BAR__']
+    class_name: "yasb-bar"
+    alignment:
+      position: "top"
+      align: "center"
+    blur_effect:
+      enabled: false
+    window_flags:
+      always_on_top: false
+      windows_app_bar: true
+      hide_on_fullscreen: true
+    dimensions:
+      width: "100%"
+      height: 32
+    padding:
+      top: 4
+      left: 8
+      bottom: 0
+      right: 8
+    widgets:
+      left:   ["desktops"]
+      center: []
+      right:  ["clock"]
+
+widgets:
+  # Windows virtual desktops (Win + Ctrl + Left/Right to switch)
+  desktops:
+    type: "yasb.windows_desktops.WorkspaceWidget"
+    options:
+      label_workspace_btn: "{index}"
+      label_workspace_active_btn: "{index}"
+      callbacks:
+        on_left: "activate_workspace"
+        on_middle: "do_nothing"
+        on_right: "toggle_context_menu"
+
+  # Open apps (replaces the Windows taskbar)
+  taskbar:
+    type: "yasb.taskbar.TaskbarWidget"
+    options:
+      icon_size: 16
+      tooltip: true
+      show_only_visible: false
+      strict_filtering: true
+      monitor_exclusive: true      # each monitor shows only its own windows
+      animation:
+        enabled: true
+        duration: 200
+      preview:
+        enabled: false
+      grouping:
+        enabled: false
+      title_label:
+        enabled: false
+      ignore_apps:
+        processes: []
+        titles: []
+        classes: []
+
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: "{%H:%M}"
+      label_alt: "{%d/%m/%Y %H:%M:%S}"
+      update_interval: 1000
+      calendar:
+        blur: false
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "system"
+        alignment: "center"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+        show_holidays: true
+        show_week_numbers: false
+        show_years: true
+        country_code: "BR"
+        holiday_color: "#f38ba8"
+      callbacks:
+        on_left: "toggle_calendar"
+        on_middle: "do_nothing"
+        on_right: "toggle_label"
+
+  weather:
+    type: "yasb.weather.WeatherWidget"
+    options:
+      label: "<span>{icon}</span> {temp}"
+      label_alt: "{location}: min {min_temp}, max {max_temp}"
+      api_key: "env"               # YASB_WEATHER_API_KEY in .env
+      location: "env"              # YASB_WEATHER_LOCATION in .env
+      units: "metric"
+      hide_decimal: true
+      update_interval: 600
+      show_alerts: false
+      tooltip: true
+      callbacks:
+        on_left: "toggle_card"
+        on_middle: "do_nothing"
+        on_right: "toggle_label"
+
+  # Tray icons (Discord, Steam, etc.)
+  systray:
+    type: "yasb.systray.SystrayWidget"
+    options:
+      class_name: "systray"
+      label_collapsed: ""
+      label_expanded: ""
+      label_position: "left"
+      icon_size: 16
+      pin_click_modifier: "alt"
+      show_unpinned: false
+      show_unpinned_button: true
+      show_battery: false
+      show_volume: false           # the volume widget handles this
+      show_network: true           # no network widget, keep Windows' icon
+      tooltip: true
+
+  volume:
+    type: "yasb.volume.VolumeWidget"
+    options:
+      label: "<span>{icon}</span> {level}"
+      label_alt: "{level}"
+      scroll_step: 2
+      tooltip: true
+      icons:
+        muted: ""
+        "10": ""
+        "30": ""
+        "60": ""
+        "100": ""
+      callbacks:
+        on_left: "toggle_volume_menu"
+        on_middle: "do_nothing"
+        on_right: "toggle_mute"

@@ -1,0 +1,201 @@
+/* ============================================================
+   YASB - Catppuccin Mocha
+   Palette:
+     base     #1e1e2e   mantle  #181825   crust   #11111b
+     surface0 #313244   surface1 #45475a  overlay0 #6c7086
+     text     #cdd6f4   subtext0 #a6adc8
+     mauve    #cba6f7   lavender #b4befe  blue    #89b4fa
+     sky      #89dceb   teal     #94e2d5  green   #a6e3a1
+     yellow   #f9e2af   peach    #fab387  red     #f38ba8
+   ============================================================ */
+
+* {
+    font-family: "JetBrainsMono NFP";
+    font-size: 12px;
+    font-weight: 600;
+    color: #cdd6f4;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Bar ------------------------------------------------------------------ */
+.yasb-bar {
+    background-color: rgba(30, 30, 46, 0.92);   /* base */
+    border: 1px solid #313244;                  /* surface0 */
+    border-radius: 10px;
+    padding: 0 4px;
+}
+
+.widget {
+    padding: 0 8px;
+    margin: 0;
+}
+
+.widget .label {
+    padding: 0 2px;
+}
+
+.widget .label.alt {
+    color: #a6adc8;                             /* subtext0 */
+}
+
+/* --- Virtual desktops ----------------------------------------------------- */
+.windows-desktops .ws-btn {
+    background-color: transparent;
+    color: #6c7086;                             /* overlay0 */
+    border: none;
+    border-radius: 6px;
+    min-width: 22px;
+    margin: 4px 2px;
+    padding: 0 4px;
+}
+
+.windows-desktops .ws-btn:hover {
+    background-color: #313244;
+    color: #cdd6f4;
+}
+
+.windows-desktops .ws-btn.active {
+    background-color: #cba6f7;                  /* mauve */
+    color: #11111b;                             /* crust */
+}
+
+.windows-desktops .context-menu {
+    background-color: #181825;
+    border: 1px solid #313244;
+}
+
+.windows-desktops .context-menu .menu-item:hover {
+    background-color: #313244;
+}
+
+/* --- Open apps (taskbar) -------------------------------------------------- */
+.taskbar-widget .app-container {
+    margin: 4px 2px;
+    padding: 0 4px;
+    border-radius: 6px;
+}
+
+.taskbar-widget .app-container:hover {
+    background-color: #313244;
+}
+
+.taskbar-widget .app-container.foreground {
+    background-color: #45475a;                  /* surface1 */
+    border-bottom: 2px solid #b4befe;           /* lavender */
+}
+
+.taskbar-widget .app-container.running.minimized {
+    opacity: 0.5;
+}
+
+.taskbar-widget .app-container.flashing {
+    background-color: #fab387;                  /* peach */
+}
+
+/* --- Clock ---------------------------------------------------------------- */
+.clock-widget .label {
+    color: #b4befe;
+    font-weight: 700;
+}
+
+.clock-popup.calendar {
+    background-color: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.clock-popup.calendar .calendar-table::item:selected {
+    background-color: #cba6f7;
+    color: #11111b;
+    border-radius: 6px;
+}
+
+.clock-popup.calendar .day-label,
+.clock-popup.calendar .month-label,
+.clock-popup.calendar .year-label {
+    color: #cba6f7;
+}
+
+/* --- Weather -------------------------------------------------------------- */
+.weather-widget .label {
+    color: #fab387;
+}
+
+.weather-widget .icon.sunnyDay       { color: #f9e2af; }
+.weather-widget .icon.clearNight     { color: #b4befe; }
+.weather-widget .icon.cloudyDay,
+.weather-widget .icon.cloudyNight    { color: #a6adc8; }
+.weather-widget .icon.rainyDay,
+.weather-widget .icon.rainyNight     { color: #89b4fa; }
+.weather-widget .icon.thunderstormDay,
+.weather-widget .icon.thunderstormNight { color: #f9e2af; }
+.weather-widget .icon.foggyDay,
+.weather-widget .icon.foggyNight     { color: #6c7086; }
+
+.weather-card {
+    background-color: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 10px;
+}
+
+.weather-card-day {
+    background-color: #181825;
+    border-radius: 8px;
+}
+
+.weather-card-day.active {
+    background-color: #313244;
+}
+
+/* --- Tray ----------------------------------------------------------------- */
+.systray .button {
+    border-radius: 6px;
+    padding: 0 2px;
+}
+
+.systray .button:hover {
+    background-color: #313244;
+}
+
+.systray .unpinned-visibility-btn {
+    color: #6c7086;
+    border: none;
+    background-color: transparent;
+}
+
+/* --- Volume --------------------------------------------------------------- */
+.volume-widget .icon,
+.volume-widget .label {
+    color: #94e2d5;                             /* teal */
+}
+
+.volume-widget .icon.muted,
+.volume-widget .label.muted {
+    color: #f38ba8;                             /* red */
+}
+
+.audio-menu {
+    background-color: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 10px;
+}
+
+.audio-menu .system-volume-container .volume-slider::groove {
+    background-color: #313244;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.audio-menu .system-volume-container .volume-slider::handle {
+    background-color: #cba6f7;
+    width: 12px;
+    margin: -4px 0;
+    border-radius: 6px;
+}
+
+.audio-menu .audio-container .device:hover,
+.audio-menu .audio-container .device.selected {
+    background-color: #313244;
+}

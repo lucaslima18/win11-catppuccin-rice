@@ -1,0 +1,15 @@
+# Secrets
+.env
+*.env
+!.env.example
+
+# Run logs
+logs/
+
+# What the installer put on this machine (machine-specific)
+state.json
+
+# Build leftovers
+launcher/native/*.obj
+launcher/native/*.res
+launcher/native/*.lib
