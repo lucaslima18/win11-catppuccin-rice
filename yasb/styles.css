@@ -324,9 +324,35 @@
 }
 
 .systray .unpinned-visibility-btn {
-    color: #6c7086;
+    color: #b4befe;
     border: none;
+    border-radius: 6px;
+    padding: 0 6px;
     background-color: transparent;
+    font-family: "JetBrainsMono NFP";
+    font-size: 12px;
+}
+
+.systray .unpinned-visibility-btn:hover {
+    background-color: #313244;
+    color: #cba6f7;
+}
+
+/* Popup with the background apps (opened by the arrow) */
+.systray-popup {
+    background-color: rgba(24, 24, 37, 0.92);
+    border: 1px solid #313244;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+.systray-popup .button {
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.systray-popup .button:hover {
+    background-color: #313244;
 }
 
 /* --- Volume --------------------------------------------------------------- */

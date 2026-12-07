@@ -294,13 +294,26 @@ widgets:
     type: "yasb.systray.SystrayWidget"
     options:
       class_name: "systray"
-      label_collapsed: ""
-      label_expanded: ""
-      label_position: "left"
+      # Like the "^" on the Windows taskbar: the arrow opens a popup with the apps
+      # running in the background. Alt + click an icon to pin it to the bar.
+      label_collapsed: ""
+      label_expanded: ""
+      label_position: "right"
       icon_size: 16
       pin_click_modifier: "alt"
-      show_unpinned: true
+      show_unpinned: false
       show_unpinned_button: true
+      show_in_popup: true
+      popup:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "System"
+        alignment: "right"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+        icons_per_row: 5
       show_battery: false
       show_volume: false           # the volume widget handles this
       show_network: true           # no network widget, keep Windows' icon
