@@ -4,7 +4,13 @@
 
 <br>
 
-**A one-click Catppuccin Mocha rice for Windows 11, and a one-click way back.**
+### 🔥 Build a minimalist Catppuccin Mocha rice for Windows 11! 🚀<br>
+
+⚡ <strong>Developed By:</strong> Lucas Amorim (AKA: Kakaroto)<br>
+📧 <strong>Email: lucas.ala1999@gmail.com<br></strong>
+🐙 <strong>GitHub: https://github.com/lucaslima18<br></strong>
+🔗 <strong>LinkedIn: https://www.linkedin.com/in/lucas-amorim-b09691173/<br></strong>
+<br>
 
 <p>
 <a href="#manual-steps"><img src="assets/badges/status.png" alt="status: building in public" height="20"></a>
@@ -49,13 +55,13 @@ Highlights:
 
 | Piece | Tool | What it does |
 |---|---|---|
-| Top bar | [YASB](https://github.com/amnweb/yasb) | Virtual desktops, open apps, clock with calendar, weather, tray icons and volume |
-| Taskbar | [Thide](https://github.com/amnweb/thide) | Hides the Windows taskbar for good (the YASB bar replaces it) |
-| Launcher | [Flow Launcher](https://www.flowlauncher.com/) | Rofi-like app launcher on <kbd>Alt</kbd> + <kbd>Space</kbd>, with the [official Catppuccin theme](https://github.com/catppuccin/flow-launcher) |
+| Top bar | [YASB](https://github.com/amnweb/yasb) | Virtual desktops, media, clock with calendar, notifications, a collapsible hardware group (CPU and GPU temperature, disk usage, internet speed), open apps, volume, weather, tray icons and a power menu |
+| Dock | [Windhawk](https://windhawk.net/) + *Windows 11 Taskbar Styler* | The Windows taskbar becomes a small floating dock with your pinned and open apps (no Start button, search box or tray) |
+| Launcher | [Flow Launcher](https://www.flowlauncher.com/) + [AutoHotkey](https://www.autohotkey.com/) | Rofi-like app launcher on the <kbd>Win</kbd> key (and <kbd>Alt</kbd> + <kbd>Space</kbd>), with the [official Catppuccin theme](https://github.com/catppuccin/flow-launcher) |
+| CPU temperature | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) | Runs in the tray and feeds the CPU temperature to the bar |
 | Window borders | [cute-borders](https://github.com/keifufu/cute-borders) | Colored borders around windows |
 | Font | [JetBrainsMono Nerd Font](https://www.nerdfonts.com/) | Icons for the bar and the terminal |
 | Terminal | PowerShell 7, [Oh My Posh](https://ohmyposh.dev/), [Fastfetch](https://github.com/fastfetch-cli/fastfetch) | Prompt and system info |
-| Tweaks | [Windhawk](https://windhawk.net/) | Start menu and notification center styling (manual step, see below) |
 
 Everything is themed with the Catppuccin Mocha palette:
 
@@ -68,7 +74,6 @@ Everything is themed with the Catppuccin Mocha palette:
 - Windows 11 (Windows 10 may work, but is not tested)
 - An administrator account
 - An internet connection
-- Optional: a free [weatherapi.com](https://www.weatherapi.com/) key for the weather widget
 
 [Chocolatey](https://chocolatey.org/) is installed automatically if it's missing.
 
@@ -83,23 +88,7 @@ cd win11-catppuccin-rice
 
 Or download the ZIP from GitHub and extract it.
 
-### 2. Set up the weather widget (optional)
-
-```powershell
-Copy-Item .\yasb\.env.example .\yasb\.env
-notepad .\yasb\.env
-```
-
-Paste your weatherapi.com key and set your city:
-
-```ini
-YASB_WEATHER_API_KEY=your_api_key_here
-YASB_WEATHER_LOCATION=Maceio, Alagoas, Brazil
-```
-
-`.env` is git-ignored, so your key never ends up on GitHub.
-
-### 3. Run it
+### 2. Run it
 
 You can use the executable or the scripts. Both do exactly the same thing.
 
@@ -137,25 +126,36 @@ Then run what you need:
 .\uninstall.ps1   # uninstall directly
 ```
 
-### 4. Finish up
+During the install, Windhawk opens and asks for one click: **Explore → Windows 11 Taskbar Styler → Install**. Windhawk compiles its mods itself, so this is the only step the script can't do for you. Press Enter in the installer when it's done, and it applies the dock style.
 
-Sign out or restart once, so the font loads everywhere.
+### 3. Finish up
+
+- Sign out or restart once, so the font loads everywhere
+- Click the weather icon on the bar and search for your city (no API key needed)
+- For the notifications widget, turn on **Settings → Privacy & security → Notifications → Let apps access your notifications**
+- If LibreHardwareMonitor asks to install the **PawnIO** driver, accept it: it's what reads the CPU temperature
 
 ## Using the desktop
 
 | Shortcut | Action |
 |---|---|
-| <kbd>Alt</kbd> + <kbd>Space</kbd> | Flow Launcher (apps, files, web search, calculator) |
-| <kbd>Win</kbd> | Start menu |
+| <kbd>Win</kbd> (tap alone) | Flow Launcher (apps, files, web search, calculator) |
+| <kbd>Alt</kbd> + <kbd>Space</kbd> | Flow Launcher too |
+| <kbd>Win</kbd> + any key | Works as usual (<kbd>Win</kbd> + <kbd>E</kbd>, <kbd>Win</kbd> + <kbd>D</kbd>, <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>, …) |
 | <kbd>Win</kbd> + <kbd>Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Switch virtual desktops |
 | <kbd>Alt</kbd> + <kbd>Tab</kbd> | Switch windows |
 
 On the bar:
 
+- **Desktops**: click to switch, right click to rename or manage
+- **Media**: shows what's playing; left click opens the player, middle click plays / pauses
 - **Clock**: left click opens the calendar (with Brazilian holidays), right click shows the full date
+- **Notifications**: left click opens them, right click opens the Windows notification center
+- **Hardware group** (the arrow): shows or hides CPU and GPU temperature, disk usage (`used / total`) and internet speed. Click each one to switch what it shows
 - **Weather**: left click opens the forecast card, right click shows min / max
 - **Volume**: left click opens the volume menu, right click mutes
-- **Desktops**: click to switch, right click to rename or manage
+- **Tray arrow**: shows the hidden tray icons. <kbd>Alt</kbd> + click an icon to pin it
+- **Power**: lock, sign out, sleep, restart, shut down
 
 ## How it works
 
@@ -166,11 +166,13 @@ On the bar:
 1. Installs Chocolatey (if missing)
 2. Checks for conflicts: PowerToys Run also uses <kbd>Alt</kbd> + <kbd>Space</kbd>, so it offers to remove it
 3. Installs the Chocolatey packages, skipping the ones you already have
-4. Downloads cute-borders and Thide from their GitHub releases
+4. Downloads cute-borders from its GitHub release
 5. Copies the configs, backing up any file it replaces as `.bak`
 6. Detects your monitors and assigns the bars
-7. Applies the Catppuccin theme to Flow Launcher
-8. Starts YASB and sets it to start with Windows
+7. Sets up LibreHardwareMonitor (web server, tray, starts with Windows as admin) and finds your CPU temperature sensor
+8. Turns the taskbar into a dock: hides the search box, Task view and Widgets, and applies the Taskbar Styler style from `windhawk/taskbar-styler.json`
+9. Applies the Catppuccin theme to Flow Launcher and makes the <kbd>Win</kbd> key open it
+10. Starts YASB and sets everything to start with Windows
 
 Every change is written to `state.json` as it happens, so even a run that stops halfway can be undone.
 
@@ -183,7 +185,9 @@ Every change is written to `state.json` as it happens, so even a run that stops 
 | installed Chocolatey | removes it (only if nothing else depends on it) |
 | installed packages | uninstalls those only; the ones you already had stay |
 | removed PowerToys | reinstalls it |
-| added Thide, cute-borders and the YASB autostart | removes them, and the taskbar comes back |
+| styled the taskbar as a dock | removes the Taskbar Styler mod (or restores your own settings if you had it) |
+| hid the search box, Task view and Widgets | puts each registry value back the way it was |
+| added cute-borders, the <kbd>Win</kbd> key launcher, the LibreHardwareMonitor task and the autostart entries | removes them |
 | replaced your config files | restores your originals from the `.bak` files |
 | created files and folders | deletes the files, and the folders only if they are empty |
 
@@ -205,8 +209,8 @@ Options:
 
 `yasb/config.yaml` defines two bars, and the installer assigns them based on your primary monitor:
 
-- **Full bar** (desktops, open apps, clock, weather, tray, volume) on landscape screens
-- **Compact bar** (desktops and clock) on portrait screens
+- **Full bar** (everything listed above) on landscape screens
+- **Compact bar** (desktops, clock and power menu) on portrait screens
 
 It works with one, two or more monitors, and adapts if you change which one is primary. Just run the installer again.
 
@@ -236,7 +240,7 @@ Levels: `INFO`, `OK`, `WARN`, `ERROR` and `DEBUG` (Chocolatey's own output).
 
 Some things can't be automated yet:
 
-- **Windhawk**: open Windhawk and install the *Windows 11 Start Menu Styler* and *Windows 11 Notification Center Styler* mods
+- **Windhawk**: the *Windows 11 Start Menu Styler* and *Windows 11 Notification Center Styler* mods (not themed yet)
 - **Windows Terminal**: apply the [Catppuccin Mocha theme](https://github.com/catppuccin/windows-terminal)
 
 ## Project structure
@@ -253,8 +257,11 @@ win11-catppuccin-rice/
 │   └── common.ps1        # logging, shared paths and state.json handling
 ├── yasb/
 │   ├── config.yaml       # bars and widgets
-│   ├── styles.css        # Catppuccin Mocha styles
-│   └── .env.example      # weather key template
+│   └── styles.css        # Catppuccin Mocha styles
+├── windhawk/
+│   └── taskbar-styler.json  # dock style for the Windows 11 Taskbar Styler mod
+├── ahk/
+│   └── win-launcher.ahk  # Win key opens Flow Launcher
 ├── launcher/
 │   ├── Launcher.cs       # launcher source (C#, used by build.ps1)
 │   ├── app.manifest      # asks for administrator rights
@@ -264,7 +271,7 @@ win11-catppuccin-rice/
     └── logo.svg          # README logo
 ```
 
-Created on your machine and git-ignored: `.env`, `state.json`, `logs/`.
+Created on your machine and git-ignored: `state.json`, `logs/` and, if you already used Taskbar Styler, `taskbar-styler-settings.bak.reg`.
 
 ## Building the launcher
 
@@ -301,7 +308,25 @@ Open YASB from the Start menu. If it shows an error, check `%USERPROFILE%\.confi
 <details>
 <summary><b>The weather widget is empty</b></summary>
 
-Check that `yasb/.env` exists with a valid key, then run the installer again so it gets copied to `%USERPROFILE%\.config\yasb\.env`.
+Click it and search for your city: Open-Meteo needs the location once, then saves it.
+</details>
+
+<details>
+<summary><b>The CPU temperature shows N/A or "LHM off"</b></summary>
+
+LibreHardwareMonitor must be running (it lives in the tray) with its web server on. Open `http://localhost:8085/data.json`: if it loads, look for your CPU temperature `SensorId` and put it in `sensor_id` under `cpu_temp` in `%USERPROFILE%\.config\yasb\config.yaml`. If LibreHardwareMonitor asked about the PawnIO driver, install it and run the installer again.
+</details>
+
+<details>
+<summary><b>The taskbar still looks like the normal Windows one</b></summary>
+
+The Taskbar Styler mod isn't installed or is disabled. Open Windhawk, install *Windows 11 Taskbar Styler*, then run the installer again: it applies the dock style by itself.
+</details>
+
+<details>
+<summary><b>The <kbd>Win</kbd> key opens the Start menu</b></summary>
+
+The AutoHotkey script isn't running. Check for `win-launcher.lnk` in `shell:startup`, or run the installer again.
 </details>
 
 <details>
@@ -311,13 +336,9 @@ PowerToys Run uses the same shortcut. Let the installer remove PowerToys, or dis
 </details>
 
 <details>
-<summary><b>I want my taskbar back right now</b></summary>
+<summary><b>I want the normal taskbar back right now</b></summary>
 
-Run the uninstaller, or only bring the taskbar back with:
-
-```powershell
-& "$env:LOCALAPPDATA\thide\thide.exe" stop
-```
+Run the uninstaller, or open Windhawk and disable the *Windows 11 Taskbar Styler* mod.
 </details>
 
 <details>
@@ -330,7 +351,7 @@ Use `meu-rice.exe`, or open PowerShell with right click → **Run as administrat
 
 - Inspired by *Simple Windows 11 Catppuccin Mocha Rice* by u/strakerbit on r/desktops
 - Color palette by [Catppuccin](https://catppuccin.com/)
-- Built on [YASB](https://github.com/amnweb/yasb), [Thide](https://github.com/amnweb/thide), [Flow Launcher](https://www.flowlauncher.com/), [cute-borders](https://github.com/keifufu/cute-borders), [Windhawk](https://windhawk.net/), [Fastfetch](https://github.com/fastfetch-cli/fastfetch), [Oh My Posh](https://ohmyposh.dev/) and [Nerd Fonts](https://www.nerdfonts.com/)
+- Built on [YASB](https://github.com/amnweb/yasb), [Flow Launcher](https://www.flowlauncher.com/), [AutoHotkey](https://www.autohotkey.com/), [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [cute-borders](https://github.com/keifufu/cute-borders), [Windhawk](https://windhawk.net/) and its [Windows 11 Taskbar Styler](https://windhawk.net/mods/windows-11-taskbar-styler) mod, [Fastfetch](https://github.com/fastfetch-cli/fastfetch), [Oh My Posh](https://ohmyposh.dev/) and [Nerd Fonts](https://www.nerdfonts.com/)
 
 ## Author
 
