@@ -43,6 +43,17 @@ function Ok($msg)   { Write-Host "    [ok] $msg" -ForegroundColor Green;  Write-
 function Warn($msg) { Write-Host "    [!] $msg" -ForegroundColor Yellow;  Write-Log WARN $msg; $Run.Warnings++ }
 function Fail($msg) { Write-Host "    [x] $msg" -ForegroundColor Red;     Write-Log ERROR $msg }
 
+# Asks a question. In the terminal it is a normal Read-Host; inside win11-catppuccin.exe
+# (RICE_UI set) Read-Host does not show its prompt when the input is piped, so the
+# question goes out as a '::prompt::' line and the window shows it with answer buttons.
+function Read-Answer([string]$Prompt) {
+    if ($env:RICE_UI) {
+        Write-Host "::prompt::$($Prompt.Trim())"
+        return Read-Host
+    }
+    return Read-Host $Prompt
+}
+
 function Write-RunHeader {
     Write-Log INFO "Run #$RunNumber started ($ScriptName)"
     Write-Log INFO "User: $env:USERNAME | Machine: $env:COMPUTERNAME"

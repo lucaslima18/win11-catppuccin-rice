@@ -19,6 +19,7 @@ function Write-Color {
 function Show-Logo {
     # Box-drawing characters need UTF-8 output (Windows PowerShell 5.1 defaults to the OEM code page)
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+    if ($env:RICE_UI) { return }   # win11-catppuccin.exe draws its own logo
     $esc = [char]27
 
     # Each row is drawn in a Catppuccin Mocha color, giving a top-to-bottom gradient

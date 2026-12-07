@@ -67,7 +67,7 @@ Step "Checking for conflicts"
 $powerToys = Get-Process PowerToys -ErrorAction SilentlyContinue
 if (Test-ChocoPackage 'powertoys') {
     Warn "PowerToys is installed and PowerToys Run also uses Alt + Space (same as Flow Launcher)"
-    $answer = Read-Host "    Uninstall PowerToys? It comes back if you run uninstall.ps1 [y/N]"
+    $answer = Read-Answer "    Uninstall PowerToys? It comes back if you run uninstall.ps1 [y/N]"
     Write-Log INFO "Uninstall PowerToys? answer: '$answer'"
     if ($answer -match '^(y|yes|s|sim)$') {
         $powerToys | Stop-Process -Force -ErrorAction SilentlyContinue
@@ -336,7 +336,7 @@ try {
         Write-Host "      3. Click 'Install', then 'Accept Risk and Install'"
         Start-Process $windhawkExe
         do {
-            $answer = Read-Host "    Press Enter when it is installed (or type 'skip')"
+            $answer = Read-Answer "    Press Enter when it is installed (or type 'skip')"
             Write-Log INFO "Taskbar Styler prompt answer: '$answer'"
             if ($answer -match '^skip$') { break }
             if (-not (Test-Path $modKey)) { Write-Host "    Not installed yet." -ForegroundColor Yellow }

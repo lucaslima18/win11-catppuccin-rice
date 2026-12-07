@@ -84,7 +84,7 @@ if (-not $Force) {
         if ($state.removed_packages.Count -gt 0) { Write-Host "    - reinstall: $($state.removed_packages -join ', ')" }
         if ($state.chocolatey_installed) { Write-Host "    - remove Chocolatey (the rice installed it)" }
     }
-    $answer = Read-Host "`nContinue? [y/N]"
+    $answer = Read-Answer "`nContinue? [y/N]"
     if ($answer -notmatch '^(y|yes|s|sim)$') {
         Write-Log INFO "Cancelled by the user"
         Write-Host "Cancelled." -ForegroundColor DarkGray
