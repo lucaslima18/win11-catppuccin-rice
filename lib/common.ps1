@@ -154,12 +154,37 @@ function Get-State {
     if (Test-Path $StateFile) {
         $saved = Get-Content $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json
         foreach ($key in @($state.Keys)) {
-            if ($null -ne $saved.$key) {
-                $state[$key] = if ($key -eq 'chocolatey_installed') { [bool]$saved.$key } else { @($saved.$key | Where-Object { $_ }) }
-            }
+            if ($null -eq $saved.$key) { continue }
+            # Assigned in each branch on purpose: a one-item array returned by 'if'
+            # is unwrapped to a single value, and '+=' on a string concatenates
+            if ($key -eq 'chocolatey_installed') { $state[$key] = [bool]$saved.$key }
+            else { $state[$key] = @($saved.$key | Where-Object { $_ }) }
         }
+        # Repair state files written while that bug existed ("windhawkyasb..." in one string)
+        $state.packages         = @(Split-JoinedNames $state.packages ($RicePackages + 'powertoys'))
+        $state.removed_packages = @(Split-JoinedNames $state.removed_packages @('powertoys'))
+        $state.components       = @(Split-JoinedNames $state.components $KnownComponents)
     }
     return $state
+}
+
+# Components the installer records with Add-Component
+$KnownComponents = @('cute-borders', 'taskbar-styler', 'lhm-autostart', 'yasb-autostart', 'thide')
+
+# Splits strings that are several known names glued together; anything else is kept as is
+function Split-JoinedNames($values, $known) {
+    $byLength = @($known | Sort-Object Length -Descending)
+    foreach ($value in @($values)) {
+        if (-not ($value -is [string]) -or $known -contains $value) { $value; continue }
+        $parts = @(); $rest = $value
+        while ($rest) {
+            $match = $byLength | Where-Object { $rest.StartsWith($_) } | Select-Object -First 1
+            if (-not $match) { break }
+            $parts += $match
+            $rest = $rest.Substring($match.Length)
+        }
+        if ($rest) { $value } else { $parts }
+    }
 }
 
 function Save-State($state) {
