@@ -1,9 +1,9 @@
 #!/bin/sh
-# Cross-compiles meu-rice.exe from Linux with LLVM (clang, lld-link, llvm-dlltool, llvm-rc).
+# Cross-compiles win11-catppuccin-tui.exe from Linux with LLVM (clang, lld-link, llvm-dlltool, llvm-rc).
 # On Windows you can use ..\..\build.ps1 instead (C# version, same behavior).
 set -e
 cd "$(dirname "$0")"
-OUT=../../meu-rice.exe
+OUT=../../win11-catppuccin-tui.exe
 llvm-dlltool -m i386:x86-64 -d kernel32.def -l kernel32.lib
 llvm-dlltool -m i386:x86-64 -d user32.def   -l user32.lib
 llvm-rc /fo launcher.res launcher.rc

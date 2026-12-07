@@ -1,5 +1,5 @@
 /* ============================================================
- *  meu-rice.exe - native launcher for menu.ps1
+ *  win11-catppuccin-tui.exe - native launcher for menu.ps1
  *  Double-click it: Windows asks for administrator rights (UAC,
  *  from the embedded manifest), then menu.ps1 opens in this console.
  *  No C runtime: only kernel32 and user32, so the .exe is tiny.
@@ -65,14 +65,14 @@ static void fail(const wchar *msg) {
 void entry(void) {
     /* Folder of this .exe */
     DWORD n = GetModuleFileNameW(0, dir, BUF);
-    if (n == 0 || n >= BUF) fail(L"Could not find the folder of meu-rice.exe.");
+    if (n == 0 || n >= BUF) fail(L"Could not find the folder of win11-catppuccin-tui.exe.");
     while (n > 0 && dir[n - 1] != L'\\') n--;
     dir[n] = 0;                                   /* keeps the trailing backslash */
 
     /* menu.ps1 must sit next to the .exe */
     append(menu, append(menu, 0, dir), L"menu.ps1");
     if (GetFileAttributesW(menu) == INVALID_FILE_ATTRIBUTES)
-        fail(L"menu.ps1 was not found next to meu-rice.exe.\n\nKeep the .exe inside the rice folder.");
+        fail(L"menu.ps1 was not found next to win11-catppuccin-tui.exe.\n\nKeep the .exe inside the rice folder.");
 
     /* Windows PowerShell 5.1 is always there (PowerShell 7 may be removed by the uninstaller) */
     n = GetSystemDirectoryW(powershell, BUF);

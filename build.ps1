@@ -1,5 +1,5 @@
 # ============================================================
-#  Builds meu-rice.exe from launcher\Launcher.cs
+#  Builds win11-catppuccin-tui.exe from launcher\Launcher.cs
 #  Uses csc.exe from the .NET Framework that ships with Windows 10/11,
 #  so nothing needs to be installed.
 #    Set-ExecutionPolicy Bypass -Scope Process -Force; .\build.ps1
@@ -15,7 +15,7 @@ if (-not (Test-Path $csc)) {
     exit 1
 }
 
-$out      = Join-Path $Root 'meu-rice.exe'
+$out      = Join-Path $Root 'win11-catppuccin-tui.exe'
 $source   = Join-Path $Root 'launcher\Launcher.cs'
 $manifest = Join-Path $Root 'launcher\app.manifest'
 $icon     = Join-Path $Root 'launcher\icon.ico'

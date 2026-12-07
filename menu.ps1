@@ -1,6 +1,6 @@
 ﻿# ============================================================
 #  Catppuccin Mocha rice - menu
-#  Opened by meu-rice.exe (or run it directly as administrator):
+#  Opened by win11-catppuccin-tui.exe (or run it directly as administrator):
 #    Set-ExecutionPolicy Bypass -Scope Process -Force; .\menu.ps1
 #
 #  🔥 Build a minimalist Catppuccin Mocha rice for Windows 11! 🚀

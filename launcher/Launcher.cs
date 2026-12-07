@@ -1,5 +1,5 @@
 // ============================================================
-//  meu-rice.exe - opens menu.ps1 in a PowerShell window.
+//  win11-catppuccin-tui.exe - opens menu.ps1 in a PowerShell window.
 //  The app.manifest asks Windows for administrator rights (UAC prompt),
 //  so the install and uninstall scripts already run elevated.
 //  Build it with build.ps1 (uses the C# compiler that ships with Windows).
@@ -20,10 +20,10 @@ class Launcher
         if (!File.Exists(menu))
         {
             Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("menu.ps1 not found next to meu-rice.exe:");
+            Console.WriteLine("menu.ps1 not found next to win11-catppuccin-tui.exe:");
             Console.WriteLine("  " + menu);
             Console.ResetColor();
-            Console.WriteLine("Keep the .exe inside the meu-rice folder. Press any key to exit...");
+            Console.WriteLine("Keep the .exe inside the rice folder. Press any key to exit...");
             Console.ReadKey(true);
             return 1;
         }

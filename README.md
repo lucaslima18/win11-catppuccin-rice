@@ -46,7 +46,7 @@ It was inspired by the *Simple Windows 11 Catppuccin Mocha Rice* post by u/strak
 
 Highlights:
 
-- **One-click install** from `meu-rice.exe` or a single PowerShell command
+- **One-click install** from `win11-catppuccin-tui.exe` or a single PowerShell command
 - **Real uninstall**: every change is recorded in `state.json`, and the uninstaller undoes exactly that list
 - **Multi-monitor aware**: a full bar on landscape screens, a compact one on portrait screens
 - **Logs for every run**, with system-style timestamps
@@ -93,9 +93,9 @@ Or download the ZIP from GitHub and extract it.
 
 You can use the executable or the scripts. Both do exactly the same thing.
 
-#### Option A: `meu-rice.exe` (recommended)
+#### Option A: `win11-catppuccin-tui.exe` (recommended)
 
-Double-click **`meu-rice.exe`**. Windows asks for administrator rights, then the menu opens:
+Double-click **`win11-catppuccin-tui.exe`**. Windows asks for administrator rights, then the menu opens:
 
 ```
     [1]  Install    apply the rice
@@ -109,7 +109,7 @@ Press the number; there's no need to hit Enter.
 > The first time you open it, Windows SmartScreen may say *"Windows protected your PC"*, because the `.exe` is not digitally signed. Click **More info → Run anyway**. It only happens once.
 
 > [!IMPORTANT]
-> Keep `meu-rice.exe` inside the project folder. It only opens `menu.ps1`, so it needs the other files next to it.
+> Keep `win11-catppuccin-tui.exe` inside the project folder. It only opens `menu.ps1`, so it needs the other files next to it.
 
 #### Option B: PowerShell scripts
 
@@ -248,11 +248,11 @@ Some things can't be automated yet:
 
 ```
 win11-catppuccin-rice/
-├── meu-rice.exe          # double-click launcher (opens menu.ps1 as administrator)
+├── win11-catppuccin-tui.exe  # double-click launcher (opens menu.ps1 as administrator)
 ├── menu.ps1              # interactive menu
 ├── install.ps1           # installer
 ├── uninstall.ps1         # uninstaller
-├── build.ps1             # rebuilds meu-rice.exe on Windows (C# compiler that ships with Windows)
+├── build.ps1             # rebuilds win11-catppuccin-tui.exe on Windows (C# compiler that ships with Windows)
 ├── lib/
 │   ├── banner.ps1        # logo, credits and color helpers
 │   └── common.ps1        # logging, shared paths and state.json handling
@@ -276,7 +276,7 @@ Created on your machine and git-ignored: `state.json`, `logs/` and, if you alrea
 
 ## Building the launcher
 
-`meu-rice.exe` is included, but you can rebuild it yourself.
+`win11-catppuccin-tui.exe` is included, but you can rebuild it yourself.
 
 **On Windows**, with the C# compiler that ships with the .NET Framework:
 
@@ -345,7 +345,7 @@ Run the uninstaller, or open Windhawk and disable the *Windows 11 Taskbar Styler
 <details>
 <summary><b>A script says it must run as administrator</b></summary>
 
-Use `meu-rice.exe`, or open PowerShell with right click → **Run as administrator**.
+Use `win11-catppuccin-tui.exe`, or open PowerShell with right click → **Run as administrator**.
 </details>
 
 ## Credits
