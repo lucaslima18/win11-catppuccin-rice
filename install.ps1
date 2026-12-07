@@ -20,8 +20,16 @@ $ScriptName = 'install.ps1'
 
 # Any unexpected error stops the script, but is written to the log first
 trap {
-    Fail "Unexpected error at line $($_.InvocationInfo.ScriptLineNumber): $($_.Exception.Message)"
-    Write-Host "`n    See the log: $LogFile" -ForegroundColor DarkGray
+    $where = "$(Split-Path -Leaf $_.InvocationInfo.ScriptName):$($_.InvocationInfo.ScriptLineNumber)"
+    $msg = "Unexpected error at ${where}: $($_.Exception.Message)"
+    if (Get-Command Fail -ErrorAction SilentlyContinue) {
+        Fail $msg
+        Write-Host "`n    See the log: $LogFile" -ForegroundColor DarkGray
+    }
+    else {
+        Write-Host "    [x] $msg" -ForegroundColor Red
+        Write-Host "        $($_.InvocationInfo.Line.Trim())" -ForegroundColor DarkGray
+    }
     exit 1
 }
 
